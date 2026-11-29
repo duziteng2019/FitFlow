@@ -13,6 +13,8 @@ const BASE = 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/';
 // 缺失时 nameZh 回退为英文原名，不影响构建。
 let ZHMAP = {};
 try { ZHMAP = require('./name-zh.json'); } catch (e) { console.warn('未找到 name-zh.json，nameZh 将回退为英文原名。'); }
+let NAME_OVERRIDES = {};
+try { NAME_OVERRIDES = require('./name-overrides.json'); } catch (e) {}
 
 // 中文标签映射（覆盖 exercisedb 标准词表，未命中则做美化兜底）
 const MAP = {
@@ -56,6 +58,11 @@ function prettify(s) {
 function label(dim, v) {
   return (MAP[dim] && MAP[dim][v]) || prettify(v);
 }
+function mediaUrl(value) {
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value;
+  return BASE + value.replace(/^\/+/, '');
+}
 
 function main() {
   // 输入源：优先 exercises.json（hasaneyldrm/exercises-dataset 原始数据）；
@@ -75,13 +82,13 @@ function main() {
       return {
         id: e.id,
         name: e.name,
-        nameZh: (ZHMAP && ZHMAP[e.id]) || e.name || '',
+        nameZh: (NAME_OVERRIDES && NAME_OVERRIDES[e.id]) || (ZHMAP && ZHMAP[e.id]) || e.name || '',
         bodyPart: e.bodyPart || e.body_part || '',
         equipment: e.equipment || '',
         target: e.target || '',
         secondaryMuscles: e.secondaryMuscles || e.secondary_muscles || [],
-        gif: e.gif || (e.gif_url ? BASE + e.gif_url : ''),
-        image: e.image || (e.image ? BASE + e.image : ''),
+        gif: mediaUrl(e.gif || e.gif_url || e.gifUrl),
+        image: mediaUrl(e.image || e.image_url || e.imageUrl),
         attribution: e.attribution || '',
         instructionsZh: instr
       };
@@ -127,6 +134,17 @@ function main() {
     '  const OPTIONS = ' + JSON.stringify(OPTIONS) + ';\n' +
     '  const DIM_LABELS = ' + JSON.stringify(DIM_LABELS) + ';\n' +
     '  const MAP = ' + JSON.stringify(MAP) + ';\n\n' +
+    '  const SEARCH_ALIASES = ' + JSON.stringify({
+      '腹肌': { targets: ['abs'], terms: ['卷腹', '仰卧', '平板', '腹'] },
+      '练胸': { bodyParts: ['chest'], terms: ['胸', '俯卧撑', '推'] },
+      '胸部': { bodyParts: ['chest'], terms: ['胸', '俯卧撑', '推'] },
+      '减脂': { targets: ['cardiovascular system'], terms: ['跳', '波比', '跑', '登山'] },
+      '增肌': { equipment: ['dumbbell', 'barbell', 'leverage machine', 'cable'] },
+      '徒手': { equipment: ['body weight'] },
+      '居家': { equipment: ['body weight'] },
+      '新手': { equipment: ['body weight'] },
+      '热身': { terms: ['动态', '环绕', '开合', '拉伸'] }
+    }) + ';\n\n' +
     '  function prettify(s) {\n' +
     '    return (s || "").replace(/[-_]/g, " ").replace(/\\b\\w/g, function (c) { return c.toUpperCase(); }).trim();\n' +
     '  }\n' +
@@ -137,6 +155,18 @@ function main() {
     '    if (!text) return [];\n' +
     '    var parts = text.split(/[。\\n.!?]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });\n' +
     '    return parts.length ? parts : [text];\n' +
+    '  }\n' +
+    '  function matchesKeyword(ex, rawKeyword) {\n' +
+    '    var kw = (rawKeyword || "").trim().toLowerCase();\n' +
+    '    if (!kw) return true;\n' +
+    '    var plain = [ex.name || "", ex.nameZh || "", label("bodyPart", ex.bodyPart), label("equipment", ex.equipment), label("target", ex.target)].join(" ").toLowerCase();\n' +
+    '    if (plain.indexOf(kw) > -1) return true;\n' +
+    '    var rule = SEARCH_ALIASES[kw];\n' +
+    '    if (!rule) return false;\n' +
+    '    if (rule.targets && rule.targets.indexOf(ex.target) > -1) return true;\n' +
+    '    if (rule.bodyParts && rule.bodyParts.indexOf(ex.bodyPart) > -1) return true;\n' +
+    '    if (rule.equipment && rule.equipment.indexOf(ex.equipment) > -1) return true;\n' +
+    '    return (rule.terms || []).some(function (term) { return plain.indexOf(term.toLowerCase()) > -1; });\n' +
     '  }\n' +
     '  function decorate(ex) {\n' +
     '    if (!ex) return ex;\n' +
@@ -152,12 +182,11 @@ function main() {
     '  }\n' +
     '  function filter(opts) {\n' +
     '    opts = opts || {};\n' +
-    '    var kw = (opts.keyword || "").trim().toLowerCase();\n' +
     '    return EXERCISES.filter(function (ex) {\n' +
     '      if (opts.bodyPart && ex.bodyPart !== opts.bodyPart) return false;\n' +
     '      if (opts.equipment && ex.equipment !== opts.equipment) return false;\n' +
     '      if (opts.target && ex.target !== opts.target) return false;\n' +
-    '      if (kw && (ex.name || "").toLowerCase().indexOf(kw) === -1 && (ex.nameZh || "").toLowerCase().indexOf(kw) === -1) return false;\n' +
+    '      if (!matchesKeyword(ex, opts.keyword)) return false;\n' +
     '      return true;\n' +
     '    }).map(decorate);\n' +
     '  }\n' +
@@ -178,12 +207,11 @@ function main() {
     '  }\n' +
     '  function filterList(opts) {\n' +
     '    opts = opts || {};\n' +
-    '    var kw = (opts.keyword || "").trim().toLowerCase();\n' +
     '    return EXERCISES.filter(function (ex) {\n' +
     '      if (opts.bodyPart && ex.bodyPart !== opts.bodyPart) return false;\n' +
     '      if (opts.equipment && ex.equipment !== opts.equipment) return false;\n' +
     '      if (opts.target && ex.target !== opts.target) return false;\n' +
-    '      if (kw && (ex.name || "").toLowerCase().indexOf(kw) === -1 && (ex.nameZh || "").toLowerCase().indexOf(kw) === -1) return false;\n' +
+    '      if (!matchesKeyword(ex, opts.keyword)) return false;\n' +
     '      return true;\n' +
     '    }).map(listItem);\n' +
     '  }\n' +
