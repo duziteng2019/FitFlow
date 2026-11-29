@@ -8,8 +8,8 @@
   display: flex;
   align-items: center;
   padding: 16rpx 24rpx;
-  background: rgba(0, 24, 18, 0.92);
-  color: #fff;
+  background: var(--ff-color-text);
+  color: var(--ff-color-on-brand);
   font-size: 24rpx;
   line-height: 1.4;
   box-sizing: border-box;
@@ -26,7 +26,7 @@
   height: 0;
   border-left: 10rpx solid transparent;
   border-right: 10rpx solid transparent;
-  border-bottom: 12rpx solid rgba(0, 24, 18, 0.92);
+  border-bottom: 12rpx solid var(--ff-color-text);
 }
 .fg-text {
   flex: 1;
@@ -48,14 +48,15 @@
   top: 0;
   bottom: 0;
   z-index: 100001;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--ff-color-scrim);
   display: flex;
   align-items: flex-end;
 }
 .fg-card {
   width: 100%;
-  background: #fff;
-  border-radius: 28rpx 28rpx 0 0;
+  background: var(--ff-color-surface);
+  border-top: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-xl) var(--ff-r-xl) 0 0;
   padding: 40rpx 32rpx;
   padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
@@ -68,12 +69,12 @@
 .fg-card-title {
   font-size: 32rpx;
   font-weight: 700;
-  color: #0B1F1A;
+  color: var(--ff-color-text);
   margin-bottom: 16rpx;
 }
 .fg-card-desc {
   font-size: 26rpx;
-  color: #5B6B66;
+  color: var(--ff-color-text-secondary);
   line-height: 1.6;
   margin-bottom: 32rpx;
 }
@@ -87,14 +88,15 @@
   height: 88rpx;
   line-height: 88rpx;
   text-align: center;
-  border-radius: 44rpx;
+  border-radius: var(--ff-r-md);
   font-size: 30rpx;
 }
 .fg-btn-ghost {
-  background: #F1F3F5;
-  color: #5B6B66;
+  background: var(--ff-color-surface-secondary);
+  border: 2rpx solid var(--ff-color-border);
+  color: var(--ff-color-text-secondary);
 }
 .fg-btn-primary {
-  background: #00A87C;
-  color: #fff;
+  background: var(--ff-color-brand);
+  color: var(--ff-color-on-brand);
 }

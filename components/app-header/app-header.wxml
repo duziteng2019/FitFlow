@@ -1,0 +1,17 @@
+<view
+  class="app-header"
+  style="height: {{totalHeight}}px; padding-top: {{statusBarHeight}}px;"
+>
+  <view class="nav-row" style="height: {{navBarHeight}}px;">
+    <button
+      wx:if="{{back}}"
+      class="back-button"
+      bindtap="goBack"
+      aria-label="返回上一页"
+    >
+      <view class="back-arrow"></view>
+    </button>
+    <view class="nav-title">{{title}}</view>
+  </view>
+</view>
+<view class="header-placeholder" style="height: {{totalHeight}}px;"></view>

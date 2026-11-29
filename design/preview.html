@@ -7,25 +7,24 @@
 <style>
   :root{
     /* 色彩 · 主色阶 */
-    --primary-50:#E6F8F2; --primary-100:#C9F0E5; --primary-200:#9DE3D0; --primary-300:#5FD4B8;
-    --primary-400:#1FC79F; --primary-500:#00C896; --primary-600:#00A87C; --primary-700:#008663;
-    --primary-800:#00654B; --primary-900:#00452F;
+    --primary-50:#E8F1ED; --primary-100:#D2E4DB; --primary-200:#DCE2DE; --primary-300:#0F6B50;
+    --primary-400:#0B5740; --primary-500:#0F6B50; --primary-600:#0F6B50; --primary-700:#0B5740;
+    --primary-800:#084632; --primary-900:#084632;
     /* 强调色 */
-    --accent-50:#FFF1EA; --accent-100:#FFE0D1; --accent-500:#FF7A45; --accent-600:#F2641E; --accent-700:#D24F12;
+    --accent-50:#F8ECE6; --accent-100:#F0D8CC; --accent-500:#B6532A; --accent-600:#93401F; --accent-700:#93401F;
     /* 中性 */
-    --bg:#F4F6F9; --surface:#FFFFFF; --ink-900:#161C2D; --ink-700:#3A4252; --ink-500:#6B7280; --ink-400:#9AA3B2;
-    --line:#ECEFF3; --line-strong:#E2E6EC;
+    --bg:#F3F5F4; --surface:#FFFFFF; --ink-900:#18201D; --ink-700:#55605B; --ink-500:#55605B; --ink-400:#66706B;
+    --line:#E8ECE9; --line-strong:#DCE2DE;
     /* 语义 */
-    --success:#16A34A; --warning:#F59E0B; --danger:#EF4444; --info:#3B82F6;
-    /* 渐变 */
-    --grad-primary:linear-gradient(135deg,#00C896 0%,#16D6A6 100%);
-    --grad-hero:linear-gradient(135deg,#00A87C 0%,#00D6A8 55%,#4BE3B4 100%);
-    --grad-accent:linear-gradient(135deg,#FF8A4C 0%,#FF6A3D 100%);
+    --success:#2F7D5A; --warning:#9A6700; --danger:#B42318; --info:#2563EB;
+    /* Flat action colors */
+    --action-primary:#0F6B50;
+    --action-brand:#0F6B50;
+    --action-accent:#B6532A;
     /* 圆角 */
     --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:14px; --r-full:999px;
-    /* 阴影 */
-    --sh-xs:0 1px 3px rgba(22,28,45,.04); --sh-sm:0 2px 6px rgba(22,28,45,.06);
-    --sh-md:0 4px 12px rgba(22,28,45,.08); --sh-lg:0 8px 20px rgba(22,28,45,.10);
+    /* Surfaces use borders instead of shadows */
+    --sh-xs:none; --sh-sm:none; --sh-md:none; --sh-lg:none;
     /* 字体 */
     --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Helvetica,sans-serif;
   }
@@ -34,14 +33,14 @@
   .wrap{max-width:1000px;margin:0 auto;}
   /* 顶部 */
   .top{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
-  .logo{width:46px;height:46px;border-radius:14px;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;box-shadow:var(--sh-sm);}
+  .logo{width:46px;height:46px;border-radius:14px;background:var(--action-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;}
   .top h1{font-size:26px;font-weight:800;letter-spacing:.5px;}
   .top .sub{font-size:13px;color:var(--ink-500);margin-top:2px;}
   .lead{font-size:14px;color:var(--ink-500);margin:18px 0 30px;max-width:680px;}
   /* 区块 */
-  .block{background:var(--surface);border-radius:var(--r-xl);padding:26px;margin-bottom:22px;box-shadow:var(--sh-xs);}
+  .block{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-xl);padding:26px;margin-bottom:22px;box-shadow:var(--sh-xs);}
   .block h2{font-size:17px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
-  .block h2::before{content:'';width:5px;height:18px;border-radius:5px;background:var(--grad-primary);}
+  .block h2::before{content:'';width:5px;height:18px;border-radius:5px;background:var(--action-primary);}
   .block .desc{font-size:12px;color:var(--ink-400);margin-bottom:18px;}
   /* 调色板 */
   .swatch-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
@@ -55,7 +54,7 @@
   .type-row:last-child{border-bottom:none;}
   .type-row .sz{width:54px;color:var(--ink-400);font-size:11px;font-family:ui-monospace,monospace;}
   .type-row .sample{color:var(--ink-900);}
-  /* 间距/圆角/阴影 网格 */
+  /* 间距/圆角/表面 网格 */
   .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;}
   .tok{background:var(--bg);border-radius:var(--r-md);padding:14px;text-align:center;}
   .tok .v{font-size:12px;font-weight:700;}
@@ -70,35 +69,34 @@
   .gal .cell .lbl{font-size:11px;color:var(--ink-400);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
   /* Tag */
   .tag{display:inline-flex;align-items:center;padding:4px 12px;margin:0 8px 8px 0;font-size:12px;color:var(--ink-500);background:var(--line);border-radius:var(--r-full);}
-  .tag.primary{color:#fff;background:var(--grad-primary);}
-  .tag.accent{color:#fff;background:var(--grad-accent);}
+  .tag.primary{color:#fff;background:var(--action-primary);}
+  .tag.accent{color:#fff;background:var(--action-accent);}
   /* Chip */
   .chip{display:inline-flex;align-items:center;padding:8px 16px;margin:0 8px 8px 0;font-size:12px;color:var(--ink-500);background:var(--surface);border-radius:var(--r-full);border:1px solid var(--line);}
-  .chip.active{color:#fff;background:var(--grad-primary);border-color:transparent;font-weight:600;}
+  .chip.active{color:#fff;background:var(--action-primary);border-color:transparent;font-weight:600;}
   /* Segmented */
   .seg{display:flex;gap:6px;padding:5px;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-xs);width:fit-content;}
   .seg .s{flex:1;text-align:center;padding:9px 14px;font-size:12px;color:var(--ink-500);border-radius:var(--r-md);}
-  .seg .s.on{color:#fff;background:var(--grad-primary);font-weight:700;}
+  .seg .s.on{color:#fff;background:var(--action-primary);font-weight:700;}
   /* Search */
   .search{display:flex;align-items:center;background:var(--surface);border-radius:var(--r-full);padding:0 14px;height:42px;box-shadow:var(--sh-sm);width:100%;}
   .search .ic{opacity:.5;margin-right:8px;font-size:14px;}
   .search .ph{color:var(--ink-400);font-size:13px;}
   /* Card */
   .ex-card{background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);}
-  .ex-thumb{position:relative;height:130px;background:var(--grad-hero);}
-  .ex-thumb::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(to top,rgba(0,0,0,.35),transparent);}
-  .ex-tag{position:absolute;left:8px;bottom:8px;z-index:2;padding:2px 9px;font-size:10px;color:#fff;background:rgba(0,0,0,.42);border-radius:var(--r-full);}
+  .ex-thumb{position:relative;height:130px;background:var(--action-brand);}
+  .ex-tag{position:absolute;left:8px;bottom:8px;z-index:2;padding:2px 9px;font-size:10px;color:#fff;background:var(--ink-900);border-radius:var(--r-full);}
   .ex-name{padding:10px 11px 2px;font-size:13px;font-weight:600;}
   .ex-meta{padding:0 11px 11px;font-size:10px;color:var(--ink-400);}
   /* Section + steps */
   .sec{background:var(--surface);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-sm);}
   .sec-t{font-size:13px;font-weight:700;padding-left:11px;position:relative;margin-bottom:12px;}
-  .sec-t::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:var(--grad-primary);}
+  .sec-t::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:var(--action-primary);}
   .step{position:relative;display:flex;align-items:flex-start;padding-bottom:14px;}
   .step::before{content:'';position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line-strong);}
   .step:last-child{padding-bottom:0;}
   .step:last-child::before{display:none;}
-  .step .n{flex:none;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--grad-primary);color:#fff;font-size:12px;font-weight:700;margin-right:12px;margin-top:1px;z-index:1;}
+  .step .n{flex:none;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--action-primary);color:#fff;font-size:12px;font-weight:700;margin-right:12px;margin-top:1px;z-index:1;}
   .step .t{flex:1;font-size:12px;color:var(--ink-900);padding-top:3px;}
   /* Empty */
   .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 0;text-align:center;}
@@ -114,50 +112,50 @@
     <div class="logo">F</div>
     <div>
       <h1>FitFlow UI 设计系统</h1>
-      <div class="sub">Vitality Emerald · 健身动作库小程序 · 设计令牌与组件库</div>
+      <div class="sub">Forest Green · 健身动作库小程序 · 设计令牌与组件库</div>
     </div>
   </div>
-  <p class="lead">本系统以「活力青绿」为主色、「能量橙」为强调色，建立统一的色彩、字体、间距、圆角、阴影与动效令牌。以下为可直接落地的令牌规格与组件示例，与小程序 <code>app.wxss</code> 中变量一一对应。</p>
+  <p class="lead">本系统以森林绿为主操作色、暖橙为辅助强调色，使用纯色、边框和留白建立层级。以下令牌与小程序 <code>app.wxss</code> 一一对应。</p>
 
   <!-- 色彩 -->
   <div class="block">
     <h2>色彩系统 Color</h2>
     <div class="desc">主色阶用于品牌与激活态；强调色用于关键行动与提示；中性色构建文字与背景层级；语义色用于状态反馈。</div>
 
-    <div class="palette-title">Primary · 活力青绿</div>
+    <div class="palette-title">Primary · 森林绿</div>
     <div class="swatch-row">
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-50)"></div><div class="nm">50</div><div class="hex">#E6F8F2</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-100)"></div><div class="nm">100</div><div class="hex">#C9F0E5</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-200)"></div><div class="nm">200</div><div class="hex">#9DE3D0</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-300)"></div><div class="nm">300</div><div class="hex">#5FD4B8</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-400)"></div><div class="nm">400</div><div class="hex">#1FC79F</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-500);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--primary-500)"></div><div class="nm">500 ★</div><div class="hex">#00C896</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-600)"></div><div class="nm">600</div><div class="hex">#00A87C</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-700)"></div><div class="nm">700</div><div class="hex">#008663</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-800)"></div><div class="nm">800</div><div class="hex">#00654B</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--primary-900)"></div><div class="nm">900</div><div class="hex">#00452F</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-50)"></div><div class="nm">50</div><div class="hex">#E8F1ED</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-100)"></div><div class="nm">100</div><div class="hex">#D2E4DB</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-200)"></div><div class="nm">200</div><div class="hex">#DCE2DE</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-300)"></div><div class="nm">300</div><div class="hex">#0F6B50</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-400)"></div><div class="nm">400</div><div class="hex">#0B5740</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-500);border:2px solid var(--surface)"></div><div class="nm">500 ★</div><div class="hex">#0F6B50</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-600)"></div><div class="nm">600</div><div class="hex">#0F6B50</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-700)"></div><div class="nm">700</div><div class="hex">#0B5740</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-800)"></div><div class="nm">800</div><div class="hex">#084632</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--primary-900)"></div><div class="nm">900</div><div class="hex">#084632</div></div>
     </div>
 
-    <div class="palette-title">Accent · 能量橙</div>
+    <div class="palette-title">Accent · 暖橙</div>
     <div class="swatch-row">
-      <div class="swatch"><div class="chip-c" style="background:var(--accent-50)"></div><div class="nm">50</div><div class="hex">#FFF1EA</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--accent-100)"></div><div class="nm">100</div><div class="hex">#FFE0D1</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--accent-500);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent-500)"></div><div class="nm">500 ★</div><div class="hex">#FF7A45</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--accent-600)"></div><div class="nm">600</div><div class="hex">#F2641E</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--accent-700)"></div><div class="nm">700</div><div class="hex">#D24F12</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--accent-50)"></div><div class="nm">50</div><div class="hex">#F8ECE6</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--accent-100)"></div><div class="nm">100</div><div class="hex">#F0D8CC</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--accent-500);border:2px solid var(--surface)"></div><div class="nm">500 ★</div><div class="hex">#B6532A</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--accent-600)"></div><div class="nm">600</div><div class="hex">#93401F</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--accent-700)"></div><div class="nm">700</div><div class="hex">#93401F</div></div>
     </div>
 
     <div class="palette-title">Neutral · 中性 & Semantic · 语义</div>
     <div class="swatch-row">
-      <div class="swatch"><div class="chip-c" style="background:var(--bg);border:1px solid var(--line)"></div><div class="nm">bg</div><div class="hex">#F4F6F9</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--bg);border:1px solid var(--line)"></div><div class="nm">bg</div><div class="hex">#F3F5F4</div></div>
       <div class="swatch"><div class="chip-c" style="background:var(--surface);border:1px solid var(--line)"></div><div class="nm">surface</div><div class="hex">#FFFFFF</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--ink-900)"></div><div class="nm">ink-900</div><div class="hex">#161C2D</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--ink-500)"></div><div class="nm">ink-500</div><div class="hex">#6B7280</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--ink-400)"></div><div class="nm">ink-400</div><div class="hex">#9AA3B2</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--success)"></div><div class="nm">success</div><div class="hex">#16A34A</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--warning)"></div><div class="nm">warning</div><div class="hex">#F59E0B</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--danger)"></div><div class="nm">danger</div><div class="hex">#EF4444</div></div>
-      <div class="swatch"><div class="chip-c" style="background:var(--info)"></div><div class="nm">info</div><div class="hex">#3B82F6</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--ink-900)"></div><div class="nm">ink-900</div><div class="hex">#18201D</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--ink-500)"></div><div class="nm">ink-500</div><div class="hex">#55605B</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--ink-400)"></div><div class="nm">ink-400</div><div class="hex">#66706B</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--success)"></div><div class="nm">success</div><div class="hex">#2F7D5A</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--warning)"></div><div class="nm">warning</div><div class="hex">#9A6700</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--danger)"></div><div class="nm">danger</div><div class="hex">#B42318</div></div>
+      <div class="swatch"><div class="chip-c" style="background:var(--info)"></div><div class="nm">info</div><div class="hex">#2563EB</div></div>
     </div>
   </div>
 
@@ -175,10 +173,10 @@
     <div class="type-row"><div class="sz">20</div><div class="sample" style="font-size:10px">计数角标 / 来源声明</div></div>
   </div>
 
-  <!-- 间距 / 圆角 / 阴影 -->
+  <!-- 间距 / 圆角 / 表面 -->
   <div class="block">
-    <h2>间距 · 圆角 · 阴影</h2>
-    <div class="desc">间距以 4px 为基准（小程序 4rpx）；圆角分四档；阴影表达四层海拔。</div>
+    <h2>间距 · 圆角 · 表面</h2>
+    <div class="desc">间距以 4px 为基准（小程序 4rpx）；圆角分四档；表面通过边框区分。</div>
     <div class="grid2" style="margin-bottom:18px">
       <div class="tok"><div class="sp-box" style="width:8px"></div><div class="v">8</div><div class="k">space-2</div></div>
       <div class="tok"><div class="sp-box" style="width:16px"></div><div class="v">16</div><div class="k">space-4</div></div>
@@ -230,10 +228,10 @@
         </div>
       </div>
       <div class="cell"><div class="lbl">Empty 空状态</div>
-        <div class="empty"><div class="ico">🏋️</div><div class="t">没有找到匹配的动作</div><div class="s">试试更换筛选条件或关键词</div></div>
+        <div class="empty"><div class="ico">F</div><div class="t">没有找到匹配的动作</div><div class="s">试试更换筛选条件或关键词</div></div>
       </div>
-      <div class="cell"><div class="lbl">Brand Gradient 品牌渐变</div>
-        <div style="height:120px;border-radius:var(--r-lg);background:var(--grad-hero);box-shadow:var(--sh-md);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px">FitFlow</div>
+      <div class="cell"><div class="lbl">Brand Surface 品牌实色块</div>
+        <div style="height:120px;border-radius:var(--r-lg);background:var(--action-brand);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px">FitFlow</div>
       </div>
     </div>
   </div>
