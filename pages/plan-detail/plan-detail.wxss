@@ -3,14 +3,14 @@
    ===================================================================== */
 
 .page {
-  padding: 0 24rpx;
+  padding: 0 var(--ff-page-gutter);
   min-height: 100vh;
 }
 
 /* ---------- 头图 ---------- */
 .hero {
   position: relative;
-  margin: 20rpx 0 18rpx;
+  margin: var(--ff-sp-5) 0 var(--ff-sp-4);
   height: 280rpx;
   border-radius: var(--ff-r-xl);
   overflow: hidden;
@@ -18,7 +18,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  color: #fff;
+  color: var(--ff-color-on-brand);
+  background: var(--ff-color-brand);
   box-shadow: var(--ff-shadow-md);
 }
 .hero::before {
@@ -28,16 +29,9 @@
   left: 0;
   right: 0;
   height: 8rpx;
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--ff-color-on-brand-border);
   z-index: 2;
 }
-.hero.primary { background: linear-gradient(135deg, #00A87C 0%, #00D6A8 100%); }
-.hero.blue    { background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%); }
-.hero.violet  { background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%); }
-.hero.amber   { background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); }
-.hero.accent  { background: var(--ff-grad-accent); }
-.hero.rose    { background: linear-gradient(135deg, #F43F5E 0%, #FB7185 100%); }
-
 .hero-wm {
   position: absolute;
   right: 28rpx;
@@ -56,9 +50,8 @@
   padding: 6rpx 16rpx;
   font-size: var(--ff-fs-xs);
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.22);
-  -webkit-backdrop-filter: blur(6rpx);
-  backdrop-filter: blur(6rpx);
+  background: var(--ff-color-on-brand-fill);
+  border: 2rpx solid var(--ff-color-on-brand-border);
   border-radius: var(--ff-r-full);
 }
 .hl-fire { width: 22rpx; height: 22rpx; }
@@ -66,7 +59,6 @@
   font-size: var(--ff-fs-3xl);
   font-weight: 800;
   letter-spacing: 1rpx;
-  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.15);
 }
 .hero-meta {
   display: flex;
@@ -89,7 +81,7 @@
 
 /* ---------- 描述卡 ---------- */
 .desc-card {
-  padding: 28rpx 24rpx;
+  padding: var(--ff-sp-6);
 }
 .desc-text {
   font-size: var(--ff-fs-base);
@@ -101,23 +93,45 @@
   flex-wrap: wrap;
   margin-top: 18rpx;
 }
+.guide-card {
+  margin-top: var(--ff-sp-4);
+  padding: var(--ff-sp-6);
+}
+.guide-item + .guide-item {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid var(--ff-line);
+}
+.guide-title {
+  font-size: var(--ff-fs-base);
+  font-weight: 700;
+  color: var(--ff-primary-700);
+}
+.guide-text {
+  margin-top: 7rpx;
+  font-size: var(--ff-fs-sm);
+  line-height: 1.65;
+  color: var(--ff-ink-700);
+}
 
 /* ---------- 开始训练按钮 ---------- */
 .start-btn {
+  width: 100%;
   margin-top: 22rpx;
   height: 92rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12rpx;
-  border-radius: var(--ff-r-lg);
-  background: var(--ff-grad-primary);
-  color: #fff;
+  border-radius: var(--ff-r-md);
+  background: var(--ff-color-brand);
+  color: var(--ff-color-on-brand);
   font-size: var(--ff-fs-lg);
   font-weight: 700;
   box-shadow: var(--ff-shadow-md);
   transition: transform var(--ff-tr-fast);
 }
+.start-btn::after { border: none; }
 .start-btn:active { transform: scale(0.98); }
 .sb-ico { width: 34rpx; height: 34rpx; }
 
@@ -136,8 +150,8 @@
   line-height: 48rpx;
   text-align: center;
   border-radius: 50%;
-  background: var(--ff-grad-primary);
-  color: #fff;
+  background: var(--ff-color-brand);
+  color: var(--ff-color-on-brand);
   font-weight: 700;
   font-size: var(--ff-fs-base);
   margin-right: 18rpx;
@@ -155,7 +169,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--ff-color-on-brand);
   font-weight: 700;
   font-size: 36rpx;
 }
@@ -174,11 +188,17 @@
 }
 .ex-meta {
   margin-top: 6rpx;
-  font-size: var(--ff-fs-xs);
+  font-size: var(--ff-fs-sm);
   color: var(--ff-ink-400);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.ex-guide {
+  margin-top: 5rpx;
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-primary-700);
+  font-weight: 600;
 }
 .ex-go {
   flex: none;
@@ -193,5 +213,15 @@
   text-align: center;
 }
 .empty-text { font-size: var(--ff-fs-xl); color: var(--ff-ink-500); }
+.empty-btn {
+  width: 320rpx;
+  min-height: 88rpx;
+  margin: 28rpx auto 0;
+  border-radius: var(--ff-r-md);
+  color: var(--ff-color-on-brand);
+  background: var(--ff-color-brand);
+  font-size: var(--ff-fs-base);
+}
+.empty-btn::after { border: none; }
 
 .safe-bottom { height: 40rpx; }

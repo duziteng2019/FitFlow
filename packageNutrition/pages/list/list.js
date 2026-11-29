@@ -1,5 +1,6 @@
 // 营养食材库 · 列表页（分包入口）
 const { NUTRITION, searchNutrition } = require('../../utils/nutrition.js');
+const { buildNutritionPage } = require('../../utils/nutrition-format.js');
 
 const PAGE_SIZE = 60;
 
@@ -15,17 +16,16 @@ Page({
   _all: [],
 
   onLoad() {
-    this._all = NUTRITION;
     this._render('');
   },
 
   _render(q) {
-    const res = q ? searchNutrition(q) : this._all;
-    const slice = res.slice(0, PAGE_SIZE);
+    const state = buildNutritionPage(NUTRITION, q, searchNutrition, PAGE_SIZE);
+    this._all = state.all;
     this.setData({
-      total: res.length,
-      list: slice,
-      hasMore: res.length > PAGE_SIZE
+      total: state.total,
+      list: state.visible,
+      hasMore: state.hasMore
     });
   },
 

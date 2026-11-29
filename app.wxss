@@ -1,64 +1,102 @@
 @import './styles/icons.wxss';
 
 /* =====================================================================
-   FitFlow · 全局设计系统 (Design Tokens + 复用组件)
-   UI Designer: 像素君
-   说明：所有视觉变量集中在此，页面样式仅消费变量，保证一致性。
+   FitFlow Design Tokens
+   Flat editorial system: solid colors, borders, restrained type hierarchy.
    ===================================================================== */
 
 page {
-  /* ---------- 色彩 · 主色阶 (Vitality Emerald) ---------- */
-  --ff-primary-50:  #E6F8F2;
-  --ff-primary-100: #C9F0E5;
-  --ff-primary-200: #9DE3D0;
-  --ff-primary-300: #5FD4B8;
-  --ff-primary-400: #1FC79F;
-  --ff-primary-500: #00C896;   /* 品牌主色 */
-  --ff-primary-600: #00A87C;   /* 深一档（标题/激活态文字） */
-  --ff-primary-700: #008663;
-  --ff-primary-800: #00654B;
-  --ff-primary-900: #00452F;
+  /* Color primitives */
+  --ff-green-50: #E8F1ED;
+  --ff-green-100: #D2E4DB;
+  --ff-green-500: #0F6B50;
+  --ff-green-600: #0B5740;
+  --ff-green-700: #084632;
 
-  /* ---------- 色彩 · 强调色 (Energy Orange) ---------- */
-  --ff-accent-50:  #FFF1EA;
-  --ff-accent-100: #FFE0D1;
-  --ff-accent-200: #FFC4A8;
-  --ff-accent-300: #FFA67E;
-  --ff-accent-400: #FF8A4C;
-  --ff-accent-500: #FF7A45;
-  --ff-accent-600: #F2641E;
-  --ff-accent-700: #D24F12;
+  --ff-orange-50: #F8ECE6;
+  --ff-orange-100: #F0D8CC;
+  --ff-orange-500: #B6532A;
+  --ff-orange-600: #93401F;
 
-  /* ---------- 色彩 · 中性 (Neutral Ink) ---------- */
-  --ff-bg:        #F4F6F9;
-  --ff-surface:   #FFFFFF;
-  --ff-surface-2: #FBFCFE;
-  --ff-ink-900:   #161C2D;
-  --ff-ink-700:   #3A4252;
-  --ff-ink-500:   #6B7280;
-  --ff-ink-400:   #9AA3B2;
-  --ff-line:      #ECEFF3;
-  --ff-line-strong: #E2E6EC;
+  --ff-white: #FFFFFF;
+  --ff-neutral-25: #FAFBFA;
+  --ff-neutral-50: #F3F5F4;
+  --ff-neutral-100: #E8ECE9;
+  --ff-neutral-200: #DCE2DE;
+  --ff-neutral-400: #66706B;
+  --ff-neutral-600: #55605B;
+  --ff-neutral-800: #303834;
+  --ff-neutral-900: #18201D;
 
-  /* ---------- 色彩 · 语义 (Semantic) ---------- */
-  --ff-success: #16A34A;
-  --ff-warning: #F59E0B;
-  --ff-danger:  #EF4444;
-  --ff-info:    #3B82F6;
+  /* Semantic color tokens */
+  --ff-color-background: var(--ff-neutral-50);
+  --ff-color-surface: var(--ff-white);
+  --ff-color-surface-secondary: var(--ff-neutral-25);
+  --ff-color-text: var(--ff-neutral-900);
+  --ff-color-text-secondary: var(--ff-neutral-600);
+  --ff-color-text-muted: var(--ff-neutral-400);
+  --ff-color-brand: var(--ff-green-500);
+  --ff-color-brand-strong: var(--ff-green-600);
+  --ff-color-brand-deep: var(--ff-green-700);
+  --ff-color-brand-soft: var(--ff-green-50);
+  --ff-color-on-brand: var(--ff-white);
+  --ff-color-accent: var(--ff-orange-500);
+  --ff-color-accent-strong: var(--ff-orange-600);
+  --ff-color-accent-soft: var(--ff-orange-50);
+  --ff-color-border: var(--ff-neutral-200);
+  --ff-color-border-subtle: var(--ff-neutral-100);
+  --ff-color-overlay: var(--ff-neutral-900);
+  --ff-color-scrim: rgba(18, 27, 23, 0.48);
+  --ff-color-on-brand-secondary: rgba(255, 255, 255, 0.82);
+  --ff-color-on-brand-fill: rgba(255, 255, 255, 0.14);
+  --ff-color-on-brand-border: rgba(255, 255, 255, 0.34);
+  --ff-color-success: #2F7D5A;
+  --ff-color-warning: #9A6700;
+  --ff-color-danger: #B42318;
+  --ff-color-info: #2563EB;
 
-  /* ---------- 渐变 (Brand Gradients) ---------- */
-  --ff-grad-primary: linear-gradient(135deg, #00C896 0%, #16D6A6 100%);
-  --ff-grad-hero:    linear-gradient(135deg, #00A87C 0%, #00D6A8 55%, #4BE3B4 100%);
-  --ff-grad-accent:  linear-gradient(135deg, #FF8A4C 0%, #FF6A3D 100%);
+  /* Compatibility aliases used by existing pages */
+  --ff-primary-50: var(--ff-color-brand-soft);
+  --ff-primary-100: var(--ff-green-100);
+  --ff-primary-200: var(--ff-color-border);
+  --ff-primary-300: var(--ff-color-brand);
+  --ff-primary-400: var(--ff-color-brand);
+  --ff-primary-500: var(--ff-color-brand);
+  --ff-primary-600: var(--ff-color-brand);
+  --ff-primary-700: var(--ff-color-brand-strong);
+  --ff-primary-800: var(--ff-color-brand-deep);
+  --ff-primary-900: var(--ff-color-brand-deep);
+  --ff-accent-50: var(--ff-color-accent-soft);
+  --ff-accent-100: var(--ff-orange-100);
+  --ff-accent-200: var(--ff-color-border);
+  --ff-accent-300: var(--ff-color-accent);
+  --ff-accent-400: var(--ff-color-accent);
+  --ff-accent-500: var(--ff-color-accent);
+  --ff-accent-600: var(--ff-color-accent);
+  --ff-accent-700: var(--ff-color-accent-strong);
+  --ff-bg: var(--ff-color-background);
+  --ff-surface: var(--ff-color-surface);
+  --ff-surface-2: var(--ff-color-surface-secondary);
+  --ff-ink-900: var(--ff-color-text);
+  --ff-ink-700: var(--ff-neutral-800);
+  --ff-ink-500: var(--ff-color-text-secondary);
+  --ff-ink-400: var(--ff-color-text-muted);
+  --ff-line: var(--ff-color-border-subtle);
+  --ff-line-strong: var(--ff-color-border);
+  --ff-success: var(--ff-color-success);
+  --ff-warning: var(--ff-color-warning);
+  --ff-danger: var(--ff-color-danger);
+  --ff-info: var(--ff-color-info);
 
-  /* ---------- 圆角 (Radius) ---------- */
-  --ff-r-sm: 12rpx;
-  --ff-r-md: 16rpx;
-  --ff-r-lg: 20rpx;
-  --ff-r-xl: 28rpx;
+  /* Radius */
+  --ff-r-xs: 4rpx;
+  --ff-r-sm: 8rpx;
+  --ff-r-md: 12rpx;
+  --ff-r-lg: 16rpx;
+  --ff-r-xl: 20rpx;
   --ff-r-full: 999rpx;
 
-  /* ---------- 间距 (Spacing · 4rpx 基准) ---------- */
+  /* Spacing */
   --ff-sp-1: 4rpx;
   --ff-sp-2: 8rpx;
   --ff-sp-3: 12rpx;
@@ -69,133 +107,133 @@ page {
   --ff-sp-8: 40rpx;
   --ff-sp-10: 48rpx;
   --ff-sp-12: 64rpx;
+  --ff-page-gutter: 32rpx;
+  --ff-section-gap: 24rpx;
+  --ff-control-height: 88rpx;
+  --ff-tabbar-clearance: calc(136rpx + env(safe-area-inset-bottom));
 
-  /* ---------- 阴影 (Elevation) ---------- */
-  --ff-shadow-xs: 0 2rpx 6rpx rgba(22, 28, 45, 0.04);
-  --ff-shadow-sm: 0 4rpx 12rpx rgba(22, 28, 45, 0.06);
-  --ff-shadow-md: 0 8rpx 24rpx rgba(22, 28, 45, 0.08);
-  --ff-shadow-lg: 0 16rpx 40rpx rgba(22, 28, 45, 0.10);
+  /* Flat surfaces use borders instead of elevation */
+  --ff-shadow-xs: none;
+  --ff-shadow-sm: none;
+  --ff-shadow-md: none;
+  --ff-shadow-lg: none;
 
-  /* ---------- 动效 (Motion) ---------- */
-  --ff-tr-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --ff-tr: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion */
+  --ff-tr-fast: 150ms ease;
+  --ff-tr: 220ms ease;
 
-  /* ---------- 字体 (Typography) ---------- */
+  /* Typography */
   --ff-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
-  --ff-fs-xs: 20rpx;
-  --ff-fs-sm: 22rpx;
-  --ff-fs-base: 26rpx;
-  --ff-fs-md: 28rpx;
-  --ff-fs-lg: 30rpx;
-  --ff-fs-xl: 34rpx;
+  --ff-fs-xs: 24rpx;
+  --ff-fs-sm: 26rpx;
+  --ff-fs-base: 28rpx;
+  --ff-fs-md: 30rpx;
+  --ff-fs-lg: 32rpx;
+  --ff-fs-xl: 36rpx;
   --ff-fs-2xl: 40rpx;
   --ff-fs-3xl: 48rpx;
   --ff-fs-4xl: 56rpx;
 
-  /* ---------- 向后兼容别名（旧页面引用） ---------- */
-  --primary: var(--ff-primary-500);
-  --primary-dark: var(--ff-primary-600);
-  --primary-soft: var(--ff-primary-50);
-  --accent: var(--ff-accent-500);
-  --bg: var(--ff-bg);
-  --card: var(--ff-surface);
-  --text: var(--ff-ink-900);
-  --text-2: var(--ff-ink-500);
-  --text-3: var(--ff-ink-400);
-  --line: var(--ff-line);
+  /* Compatibility aliases */
+  --primary: var(--ff-color-brand);
+  --primary-dark: var(--ff-color-brand-strong);
+  --primary-soft: var(--ff-color-brand-soft);
+  --accent: var(--ff-color-accent);
+  --bg: var(--ff-color-background);
+  --card: var(--ff-color-surface);
+  --text: var(--ff-color-text);
+  --text-2: var(--ff-color-text-secondary);
+  --text-3: var(--ff-color-text-muted);
+  --line: var(--ff-color-border);
   --radius: var(--ff-r-lg);
 
-  background: var(--ff-bg);
-  color: var(--ff-ink-900);
+  background: var(--ff-color-background);
+  color: var(--ff-color-text);
   font-family: var(--ff-font);
   font-size: var(--ff-fs-md);
   line-height: 1.5;
 }
 
-view, text, scroll-view, input, image, navigator {
+view, text, scroll-view, input, image, navigator, button {
   box-sizing: border-box;
 }
 
-/* =====================================================================
-   复用组件 · 标签 Tag
-   ===================================================================== */
+button {
+  border-radius: var(--ff-r-md);
+}
+
+/* Tags */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 6rpx 18rpx;
+  padding: 7rpx 16rpx;
   margin: 0 12rpx 12rpx 0;
   font-size: var(--ff-fs-sm);
   line-height: 1.4;
-  color: var(--ff-ink-500);
-  background: var(--ff-line);
+  color: var(--ff-color-text-secondary);
+  background: var(--ff-color-surface-secondary);
+  border: 2rpx solid var(--ff-color-border-subtle);
   border-radius: var(--ff-r-full);
 }
 .tag.primary {
-  color: #fff;
-  background: var(--ff-grad-primary);
+  color: var(--ff-color-on-brand);
+  background: var(--ff-color-brand);
+  border-color: var(--ff-color-brand);
 }
 .tag.accent {
-  color: #fff;
-  background: var(--ff-grad-accent);
+  color: var(--ff-color-on-brand);
+  background: var(--ff-color-accent);
+  border-color: var(--ff-color-accent);
 }
 
-/* =====================================================================
-   复用组件 · 区块标题 Section Title
-   ===================================================================== */
+/* Section title */
 .sec-title {
+  position: relative;
+  margin-bottom: 18rpx;
+  padding-left: 18rpx;
   font-size: var(--ff-fs-lg);
   font-weight: 700;
-  color: var(--ff-ink-900);
-  margin-bottom: 18rpx;
-  padding-left: 20rpx;
-  position: relative;
+  color: var(--ff-color-text);
 }
 .sec-title::before {
   content: '';
   position: absolute;
-  left: 0;
   top: 6rpx;
   bottom: 6rpx;
+  left: 0;
   width: 6rpx;
-  border-radius: 6rpx;
-  background: var(--ff-grad-primary);
+  background: var(--ff-color-brand);
 }
 
-/* =====================================================================
-   复用组件 · 媒体占位 (加载失败兜底)
-   ===================================================================== */
+/* Media fallback */
 .ph-box {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--ff-grad-hero);
-  color: #fff;
+  background: var(--ff-color-brand);
+  color: var(--ff-color-on-brand);
   font-weight: 700;
 }
 
-/* =====================================================================
-   工具类 · 通用卡片 / 按压反馈 / 渐变文字 / 分隔线 / 空状态
-   ===================================================================== */
+/* Flat surfaces and utility classes */
 .ff-card {
-  background: var(--ff-surface);
+  background: var(--ff-color-surface);
+  border: 2rpx solid var(--ff-color-border);
   border-radius: var(--ff-r-lg);
-  box-shadow: var(--ff-shadow-sm);
 }
 .ff-press {
-  transition: transform var(--ff-tr-fast), box-shadow var(--ff-tr-fast);
+  transition: transform var(--ff-tr-fast), opacity var(--ff-tr-fast);
 }
 .ff-press:active {
-  transform: scale(0.97);
+  transform: scale(0.985);
+  opacity: 0.9;
 }
-.ff-gradient-text {
-  background: var(--ff-grad-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.ff-brand-text {
+  color: var(--ff-color-brand);
 }
 .ff-divider {
   height: 2rpx;
-  background: var(--ff-line);
+  background: var(--ff-color-border-subtle);
 }
 .ff-empty {
   display: flex;
@@ -205,6 +243,18 @@ view, text, scroll-view, input, image, navigator {
   padding: 96rpx 0;
   text-align: center;
 }
-.ff-empty-ico { width: 96rpx; height: 96rpx; }
-.ff-empty-text { margin-top: 20rpx; font-size: var(--ff-fs-xl); color: var(--ff-ink-900); font-weight: 600; }
-.ff-empty-sub { margin-top: 8rpx; font-size: var(--ff-fs-base); color: var(--ff-ink-400); }
+.ff-empty-ico {
+  width: 96rpx;
+  height: 96rpx;
+}
+.ff-empty-text {
+  margin-top: 20rpx;
+  font-size: var(--ff-fs-xl);
+  font-weight: 600;
+  color: var(--ff-color-text);
+}
+.ff-empty-sub {
+  margin-top: 8rpx;
+  font-size: var(--ff-fs-base);
+  color: var(--ff-color-text-muted);
+}

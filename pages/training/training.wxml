@@ -1,0 +1,97 @@
+<app-header title="{{plan ? plan.name : '跟练中'}}" back />
+<view class="page" wx:if="{{plan && phase !== 'complete'}}">
+  <view class="topbar">
+    <view class="training-label">训练进行中</view>
+    <view class="step-count">动作 {{currentIndex + 1}} / {{exercises.length}}</view>
+  </view>
+
+  <view class="progress-track" aria-label="训练进度 {{progress}}%">
+    <view class="progress-fill" style="width: {{progress}}%;"></view>
+  </view>
+
+  <view wx:if="{{phase === 'exercise'}}" class="exercise-stage">
+    <view class="media-card">
+      <image
+        wx:if="{{!currentExercise._err}}"
+        class="exercise-media"
+        src="{{currentExercise._useStatic ? currentExercise.image : currentExercise.gif}}"
+        mode="aspectFit"
+        binderror="onImgError"
+      />
+      <view wx:else class="exercise-media ph-box">{{currentExercise.initial}}</view>
+    </view>
+
+    <view class="exercise-head">
+      <view class="exercise-name">{{currentExercise.nameZh || currentExercise.name}}</view>
+      <view class="exercise-meta">{{currentExercise.bodyPartLabel}} · {{currentExercise.targetLabel}}</view>
+    </view>
+
+    <view class="prep-card" wx:if="{{currentIndex === 0}}">
+      <view class="prep-title">开始前热身</view>
+      <view class="prep-text">{{plan.warmup}}</view>
+    </view>
+
+    <view class="target-card">
+      <view class="target-main">{{blockTarget}}</view>
+      <view class="target-rest">动作后休息 {{currentExercise.restSeconds}} 秒</view>
+    </view>
+
+    <view class="tip-card">
+      <view class="tip-title">动作提示</view>
+      <view class="tip-text">{{currentExercise.note}}</view>
+    </view>
+
+    <button class="secondary-btn" bindtap="viewDetail">查看动作要领</button>
+    <button class="primary-btn" bindtap="onCompleteExercise">完成本动作</button>
+    <button class="text-btn" bindtap="onSkipExercise">暂时跳过</button>
+  </view>
+
+  <view wx:else class="rest-stage">
+    <view class="rest-label">休息</view>
+    <view class="rest-time">{{remainingSeconds}}</view>
+    <view class="rest-unit">秒</view>
+    <view class="rest-next">
+      下一个：{{nextExercise.nameZh || nextExercise.name}}
+    </view>
+    <button class="primary-btn" bindtap="onFinishRest">跳过休息，继续训练</button>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<view class="complete-page" wx:elif="{{plan && phase === 'complete'}}">
+  <view class="complete-mark">
+    <view class="complete-check"></view>
+  </view>
+  <view class="complete-title">训练完成</view>
+  <view class="complete-sub">今天的动作已经全部记录下来</view>
+
+  <view class="summary-card">
+    <view class="summary-item">
+      <view class="summary-value">{{completion.durationLabel}}</view>
+      <view class="summary-label">训练时长</view>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-value">{{completion.completedExercises}} / {{completion.totalExercises}}</view>
+      <view class="summary-label">完成动作</view>
+    </view>
+  </view>
+
+  <view class="record-note" wx:if="{{completion.saved}}">训练记录已保存到本机</view>
+  <view class="record-note warning" wx:else>训练记录未能保存，请检查存储空间</view>
+
+  <view class="cooldown-card">
+    <view class="cooldown-title">别忘了放松</view>
+    <view class="cooldown-text">{{plan.cooldown}}</view>
+  </view>
+
+  <button class="primary-btn" bindtap="goBackToPlan">返回计划</button>
+  <button class="secondary-btn" open-type="share">分享今天完成的训练</button>
+  <button class="text-btn" bindtap="trainAgain">再练一次</button>
+</view>
+
+<view class="empty" wx:else>
+  <view class="empty-title">未找到该训练计划</view>
+  <button class="secondary-btn" bindtap="goBackToPlan">返回计划列表</button>
+</view>

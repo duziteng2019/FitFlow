@@ -1,9 +1,10 @@
 <!-- 训练计划：预设计划列表 -->
+<app-header title="训练计划" />
 <view class="page">
 
   <view class="hero-head">
-    <view class="hero-title">训练计划</view>
-    <view class="hero-sub">科学编排 · 循序渐进 · 覆盖全身肌群</view>
+    <view class="hero-title">选择今日计划</view>
+    <view class="hero-sub">按你的目标、器械和难度推荐，首次完成只需 8 至 25 分钟</view>
   </view>
 
   <view class="plan-list">
@@ -14,16 +15,16 @@
       bindtap="goPlan"
       data-id="{{item.id}}"
     >
-      <view class="plan-cover {{item.hue}}">
-        <view class="plan-wm ico ico-dumbbell"></view>
+      <view class="plan-cover">
         <view class="plan-level"><view class="pl-fire ico ico-fire"></view>{{item.level}}</view>
+        <view class="recommend-badge" wx:if="{{item.id === recommendedId}}">为你推荐</view>
         <view class="plan-name">{{item.name}}</view>
       </view>
       <view class="plan-body">
         <view class="plan-desc">{{item.desc}}</view>
         <view class="plan-meta">
           <view class="pm"><view class="pm-ico ico ico-clock"></view>{{item.duration}}</view>
-          <view class="pm-count">{{item.exerciseIds.length}} 个动作</view>
+          <view class="pm-count">{{item.exercises.length}} 个动作 · {{item.equipmentLabel}}</view>
         </view>
         <view class="plan-tags">
           <text class="tag" wx:for="{{item.target}}" wx:key="*this" wx:for-item="t">{{t}}</text>

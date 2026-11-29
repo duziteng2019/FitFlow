@@ -1,52 +1,54 @@
-/* 营养食材详情（自包含样式，主绿 #00C896 与 FitFlow 一致） */
+/* 营养食材详情 */
 .page {
-  padding: 0 24rpx;
+  padding: 0 var(--ff-page-gutter);
   min-height: 100vh;
-  background: #F4F6F9;
+  background: var(--ff-color-background);
 }
 
 .head {
-  padding: 36rpx 8rpx 12rpx;
+  padding: var(--ff-sp-7) var(--ff-sp-2) var(--ff-sp-3);
 }
 .name {
   font-size: 46rpx;
   font-weight: 800;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
   line-height: 1.3;
 }
 .brand {
   margin-top: 10rpx;
   font-size: 26rpx;
-  color: #9AA3B2;
+  color: var(--ff-color-text-muted);
 }
 .tags {
-  margin-top: 16rpx;
+  margin-top: var(--ff-sp-4);
   display: flex;
-  gap: 14rpx;
+  gap: var(--ff-sp-3);
 }
 .tag {
   font-size: 24rpx;
   padding: 8rpx 20rpx;
-  border-radius: 999rpx;
+  border-radius: var(--ff-r-full);
   font-weight: 600;
 }
 .tag-vegan {
-  color: #00A87C;
-  background: #E6F8F2;
+  color: var(--ff-color-brand);
+  background: var(--ff-color-brand-soft);
+  border: 2rpx solid var(--ff-color-border);
 }
 .tag-veg {
-  color: #2E9E6B;
-  background: #E8F5EE;
+  color: var(--ff-color-brand-strong);
+  background: var(--ff-color-surface-secondary);
+  border: 2rpx solid var(--ff-color-border);
 }
 
 /* 热量主卡 */
 .kcal-card {
-  margin-top: 24rpx;
-  padding: 40rpx 36rpx;
-  border-radius: 24rpx;
-  background: linear-gradient(135deg, #00C896, #00A87C);
-  box-shadow: 0 10rpx 28rpx rgba(0, 168, 124, 0.28);
-  color: #fff;
+  margin-top: var(--ff-sp-6);
+  padding: var(--ff-sp-8) var(--ff-sp-7);
+  border-radius: var(--ff-r-xl);
+  background: var(--ff-color-brand);
+  box-shadow: var(--ff-shadow-md);
+  color: var(--ff-color-on-brand);
 }
 .kcal-label {
   font-size: 26rpx;
@@ -68,44 +70,54 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20rpx;
-  margin-top: 24rpx;
+  gap: var(--ff-sp-5);
+  margin-top: var(--ff-sp-6);
 }
 .cell {
-  background: #FFFFFF;
-  border-radius: 20rpx;
-  padding: 28rpx 26rpx;
-  box-shadow: 0 4rpx 16rpx rgba(22, 28, 45, 0.05);
+  background: var(--ff-color-surface);
+  border: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-lg);
+  padding: var(--ff-sp-6);
+  box-shadow: var(--ff-shadow-sm);
+}
+.cell-wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cell-wide .cell-label {
+  margin-top: 0;
 }
 .cell-num {
   font-size: 40rpx;
   font-weight: 800;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
 }
 .cell-unit {
   font-size: 24rpx;
   font-weight: 600;
-  color: #9AA3B2;
+  color: var(--ff-color-text-muted);
   margin-left: 4rpx;
 }
 .cell-label {
   margin-top: 8rpx;
   font-size: 26rpx;
-  color: #9AA3B2;
+  color: var(--ff-color-text-secondary);
 }
 
 /* 署名 */
 .attribution {
   margin-top: 36rpx;
   text-align: center;
-  font-size: 22rpx;
-  color: #B6BECB;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-color-text-muted);
   line-height: 1.5;
 }
 .attr-sub {
   margin-top: 6rpx;
-  font-size: 20rpx;
-  color: #C7CDD8;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-color-text-muted);
 }
 
 .safe-bottom {
@@ -118,6 +130,6 @@
 }
 .empty-text {
   font-size: 32rpx;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
   font-weight: 600;
 }

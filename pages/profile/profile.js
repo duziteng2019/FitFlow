@@ -1,5 +1,6 @@
 const exercises = require('../../utils/exercises.js');
 const favGuide = require('../../utils/favGuide.js');
+const records = require('../../utils/records.js');
 
 const FAV_KEY = 'ff_favorites';
 function getFavs() {
@@ -9,15 +10,20 @@ function getFavs() {
 Page({
   data: {
     total: 0,
-    bodyPartCount: 0,
-    favCount: 0
+    favCount: 0,
+    trainingCount: 0,
+    lastTrainingLabel: '暂未训练',
+    recentRecords: []
   },
 
   onShow() {
+    const history = records.getRecords().map(records.decorateRecord);
     this.setData({
       total: exercises.EXERCISES.length,
-      bodyPartCount: exercises.getOptions('bodyPart').length,
-      favCount: getFavs().length
+      favCount: getFavs().length,
+      trainingCount: history.length,
+      lastTrainingLabel: history.length ? history[0].dateLabel.split(' ')[0] : '暂未训练',
+      recentRecords: history.slice(0, 5)
     });
 
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
@@ -26,13 +32,21 @@ Page({
 
     const comp = this.selectComponent('#favGuide');
     if (this.data.favCount > 0) {
-      // P1：已有收藏资产，提示「换手机也不丢」引导添加
+      // Prompt existing users to keep the mini program entry handy.
       favGuide.tryGuide(comp, {
-        text: `你已收藏 ${this.data.favCount} 个动作，添加到「我的小程序」，换手机也不丢。`
+        text: `你已收藏 ${this.data.favCount} 个动作，添加到「我的小程序」，下次打开更方便。`
       });
     } else if (favGuide.isShareEntry()) {
       favGuide.tryGuide(comp, { text: '把 FitFlow 放进「我的小程序」，下拉就能练，不用再搜。' });
     }
+  },
+
+  goPlans() {
+    wx.switchTab({ url: '/pages/plans/plans' });
+  },
+
+  goFavorites() {
+    wx.switchTab({ url: '/pages/favorites/favorites' });
   },
 
   // 转发给好友：个人中心无独立内容，落地到动作库首页

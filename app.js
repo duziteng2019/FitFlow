@@ -1,7 +1,7 @@
 App({
   globalData: {
     appName: 'FitFlow',
-    version: '1.0.0',
+    version: '1.1.0',
     // 数据集来源（MIT），媒体资源 © Gym visual
     dataSource: 'https://github.com/hasaneyldrm/exercises-dataset'
   },

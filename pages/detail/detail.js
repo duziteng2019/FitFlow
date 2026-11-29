@@ -18,7 +18,7 @@ Page({
   onLoad(query) {
     const ex = exercises.getById(query.id);
     if (ex) {
-      wx.setNavigationBarTitle({ title: ex.name });
+      wx.setNavigationBarTitle({ title: ex.nameZh || ex.name });
     }
     this.setData({ ex, fav: getFavs().indexOf(query.id) > -1 });
     // P2 浏览计数：每查看一个动作详情 +1
@@ -26,7 +26,11 @@ Page({
   },
 
   onErr() {
-    this.setData({ 'ex._err': true });
+    if (!this.data.ex._useStatic && this.data.ex.image) {
+      this.setData({ 'ex._useStatic': true });
+      return;
+    }
+    this.setData({ 'ex._mediaError': true });
   },
 
   toggleFav() {

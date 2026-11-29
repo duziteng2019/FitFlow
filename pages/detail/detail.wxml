@@ -1,17 +1,23 @@
 <!-- 动作详情：GIF 演示 + 肌群 + 分步要领 -->
+<app-header title="{{ex ? ex.nameZh : '动作详情'}}" back />
 <view class="page" wx:if="{{ex}}">
 
   <!-- 演示区 -->
   <view class="hero">
     <image
-      wx:if="{{!ex._err}}"
+      wx:if="{{!ex._mediaError}}"
       class="hero-gif"
-      src="{{ex.gif}}"
+      src="{{ex._useStatic ? ex.image : ex.gif}}"
       mode="aspectFit"
       binderror="onErr"
     />
     <view wx:else class="hero ph-box">{{ex.initial}}</view>
-    <view class="fav-btn {{fav ? 'on' : ''}}" catchtap="toggleFav">
+    <view
+      class="fav-btn {{fav ? 'on' : ''}}"
+      catchtap="toggleFav"
+      aria-role="button"
+      aria-label="{{fav ? '取消收藏' : '收藏动作'}}"
+    >
       <view class="fav-ico ico {{fav ? 'ico-heart' : 'ico-heart-o'}}"></view>
     </view>
   </view>

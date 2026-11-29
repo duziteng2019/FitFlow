@@ -4,20 +4,22 @@
     "pages/plans/plans",
     "pages/detail/detail",
     "pages/plan-detail/plan-detail",
+    "pages/training/training",
     "pages/favorites/favorites",
     "pages/profile/profile"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#00C896",
+    "navigationStyle": "custom",
+    "navigationBarBackgroundColor": "#0F6B50",
     "navigationBarTitleText": "FitFlow 健身计划动作库",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#F4F6F9",
+    "backgroundColor": "#F3F5F4",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
-    "color": "#9AA3B2",
-    "selectedColor": "#00A87C",
+    "color": "#66706B",
+    "selectedColor": "#0F6B50",
     "backgroundColor": "#FFFFFF",
     "list": [
       {
@@ -48,9 +50,11 @@
     }
   ],
   "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json",
   "__usePrivacyCheck__": true,
   "usingComponents": {
+    "app-header": "/components/app-header/app-header",
     "fav-guide": "/components/fav-guide/fav-guide"
   }
 }

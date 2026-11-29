@@ -50,13 +50,19 @@ Page({
     const id = e.currentTarget.dataset.id;
     const idx = this.data.list.findIndex(it => it.id === id);
     if (idx > -1) {
-      this.setData({ [`list[${idx}]._err`]: true });
+      const patch = {};
+      patch['list[' + idx + ']._err'] = true;
+      this.setData(patch);
     }
   },
 
   goDetail(e) {
     const id = e.currentTarget.dataset.id;
     wx.navigateTo({ url: `/pages/detail/detail?id=${id}` });
+  },
+
+  goLibrary() {
+    wx.switchTab({ url: '/pages/index/index' });
   },
 
   // 转发给好友：个人收藏页无独立内容，落地到动作库首页并引导收藏功能

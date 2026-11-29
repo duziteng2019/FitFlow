@@ -1,6 +1,7 @@
+<app-header title="{{plan ? plan.name : '训练计划'}}" back />
 <view class="page" wx:if="{{plan}}">
 
-  <view class="hero {{plan.hue}}">
+  <view class="hero">
     <view class="hero-wm ico ico-dumbbell"></view>
     <view class="hero-level"><view class="hl-fire ico ico-fire"></view>{{plan.level}}</view>
     <view class="hero-name">{{plan.name}}</view>
@@ -17,9 +18,20 @@
     </view>
   </view>
 
-  <view class="start-btn" bindtap="startTrain">
-    <view class="sb-ico ico ico-play"></view>开始训练
+  <view class="guide-card ff-card">
+    <view class="guide-item">
+      <view class="guide-title">热身</view>
+      <view class="guide-text">{{plan.warmup}}</view>
+    </view>
+    <view class="guide-item">
+      <view class="guide-title">放松</view>
+      <view class="guide-text">{{plan.cooldown}}</view>
+    </view>
   </view>
+
+  <button class="start-btn" bindtap="startTrain">
+    <view class="sb-ico ico ico-play"></view>开始训练
+  </button>
 
   <view class="sec-title">训练动作</view>
 
@@ -45,6 +57,7 @@
       <view class="ex-info">
         <view class="ex-name">{{item.nameZh || item.name}}</view>
         <view class="ex-meta">{{item.bodyPartLabel}} · {{item.targetLabel}}</view>
+        <view class="ex-guide">{{item.blockTarget}} · 休息 {{item.restSeconds}} 秒</view>
       </view>
       <view class="ex-go ico ico-chevron"></view>
     </view>
@@ -55,6 +68,7 @@
 
 <view wx:else class="empty">
   <view class="empty-text">未找到该计划</view>
+  <button class="empty-btn" bindtap="goPlans">返回计划列表</button>
 </view>
 
 <!-- 收藏引导（添加到「我的小程序」） -->

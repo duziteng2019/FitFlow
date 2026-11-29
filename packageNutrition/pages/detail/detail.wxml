@@ -1,4 +1,5 @@
 <!-- 营养食材详情（分包页） -->
+<app-header title="{{item ? item.name : '食材详情'}}" back />
 <view class="page" wx:if="{{item}}">
 
   <!-- 头部 -->
@@ -6,8 +7,8 @@
     <view class="name">{{item.name}}</view>
     <view class="brand" wx:if="{{item.brand}}">{{item.brand}}</view>
     <view class="tags">
-      <text class="tag tag-vegan" wx:if="{{item.isVegan}}">🌱 纯素</text>
-      <text class="tag tag-veg" wx:elif="{{item.isVegetarian}}">🥬 素食</text>
+      <text class="tag tag-vegan" wx:if="{{item.isVegan}}">纯素</text>
+      <text class="tag tag-veg" wx:elif="{{item.isVegetarian}}">素食</text>
     </view>
   </view>
 
@@ -32,16 +33,16 @@
       <view class="cell-label">脂肪</view>
     </view>
     <view class="cell">
-      <view class="cell-num">{{item.fiber}}<text class="cell-unit">g</text></view>
+      <view class="cell-num">
+        {{item.fiber}}<text class="cell-unit" wx:if="{{item.fiber !== '—'}}">g</text>
+      </view>
       <view class="cell-label">膳食纤维</view>
     </view>
-    <view class="cell">
-      <view class="cell-num">{{item.sodium}}<text class="cell-unit">mg</text></view>
+    <view class="cell cell-wide">
+      <view class="cell-num">
+        {{item.sodium}}<text class="cell-unit" wx:if="{{item.sodium !== '—'}}">mg</text>
+      </view>
       <view class="cell-label">钠</view>
-    </view>
-    <view class="cell">
-      <view class="cell-num">{{item.energy}}<text class="cell-unit">kcal</text></view>
-      <view class="cell-label">热量</view>
     </view>
   </view>
 

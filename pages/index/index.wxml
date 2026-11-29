@@ -1,71 +1,115 @@
 <!-- 健身动作库：搜索 + 分类筛选 + 列表浏览 -->
+<app-header title="FitFlow 健身计划动作库" />
 <view class="page">
 
-  <!-- 顶部统计 -->
-  <view class="hero-head">
-    <view class="hero-sub">共 {{libraryTotal}} 个动作 · 按部位 / 器械 / 目标筛选</view>
+  <!-- 今日训练建议 -->
+  <view class="today-head">
+    <view class="today-kicker">FITFLOW · 今日训练</view>
+    <view class="today-title">今天练什么</view>
+    <view class="today-sub">用 8 至 25 分钟完成一次真正可执行的训练</view>
   </view>
 
-  <!-- 搜索框 -->
-  <view class="search-bar">
-    <view class="search-ico ico ico-search"></view>
-    <input
-      class="search-input"
-      placeholder="搜索动作名称"
-      placeholder-class="search-ph"
-      value="{{keyword}}"
-      confirm-type="search"
-      bindinput="onSearch"
-    />
-    <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword"><view class="sc-x ico ico-close"></view></view>
+  <view class="recommend-head">
+    <view class="recommend-kicker">为你推荐</view>
+    <view
+      class="preference-summary"
+      bindtap="togglePreferences"
+      aria-role="button"
+      aria-expanded="{{preferencesExpanded}}"
+    >
+      <text>{{goalLabel}} · {{equipmentLabel}} · {{levelLabel}}</text>
+      <text class="preference-adjust">调整</text>
+    </view>
   </view>
 
-  <!-- 营养模块入口 -->
-  <view class="nutri-entry" bindtap="onGoNutrition">
-    <view class="nutri-entry-left">
-      <text class="nutri-ico">🥗</text>
-      <view class="nutri-text">
-        <view class="nutri-title">营养食材查询</view>
-        <view class="nutri-sub">1000+ 常见食材 · 热量与营养</view>
+  <view class="recommend-card" wx:if="{{recommendation}}">
+    <view class="recommend-top">
+      <view class="recommend-label">随时开始</view>
+      <view class="recommend-duration">{{recommendation.duration}}</view>
+    </view>
+    <view class="recommend-name">{{recommendation.name}}</view>
+    <view class="recommend-meta-row">
+      <view class="recommend-meta">{{recommendation.exercises.length}} 个动作</view>
+      <view class="recommend-dot"></view>
+      <view class="recommend-meta">{{recommendation.equipmentLabel}}</view>
+      <view class="recommend-dot"></view>
+      <view class="recommend-meta">{{recommendation.level}}</view>
+    </view>
+    <view class="recommend-desc">{{recommendation.desc}}</view>
+    <view class="recommend-actions">
+      <button class="recommend-start" bindtap="startRecommendation">开始训练</button>
+      <button class="recommend-plan" bindtap="viewRecommendation">查看安排</button>
+    </view>
+  </view>
+
+  <!-- 动作库 -->
+  <view class="library-head">
+    <view class="library-title">动作库</view>
+    <view class="library-total">{{libraryTotal}} 个动作</view>
+  </view>
+
+  <view class="library-tools">
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <view class="search-ico ico ico-search"></view>
+      <input
+        class="search-input"
+        placeholder="搜索动作、目标或场景"
+        placeholder-class="search-ph"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearch"
+      />
+      <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword" aria-label="清空搜索">
+        <view class="sc-x ico ico-close"></view>
       </view>
     </view>
-    <text class="nutri-arrow">›</text>
-  </view>
 
-  <!-- 筛选维度切换 -->
-  <view class="dim-tabs">
-    <view
-      class="dim-tab {{activeDim === 'bodyPart' ? 'active' : ''}}"
-      bindtap="setDim"
-      data-dim="bodyPart"
-    >身体部位</view>
-    <view
-      class="dim-tab {{activeDim === 'equipment' ? 'active' : ''}}"
-      bindtap="setDim"
-      data-dim="equipment"
-    >训练器械</view>
-    <view
-      class="dim-tab {{activeDim === 'target' ? 'active' : ''}}"
-      bindtap="setDim"
-      data-dim="target"
-    >目标肌群</view>
-  </view>
+    <scroll-view class="hot-scroll" scroll-x enable-flex>
+      <view class="hot-row">
+        <view class="hot-label">常用</view>
+        <view class="hot-chip" bindtap="selectHotQuery" data-keyword="练胸" aria-role="button">练胸</view>
+        <view class="hot-chip" bindtap="selectHotQuery" data-keyword="腹肌" aria-role="button">腹肌</view>
+        <view class="hot-chip" bindtap="selectHotQuery" data-keyword="徒手" aria-role="button">徒手</view>
+        <view class="hot-chip" bindtap="selectHotQuery" data-keyword="拉伸" aria-role="button">拉伸</view>
+      </view>
+    </scroll-view>
 
-  <!-- 维度下的可选项（横向滚动） -->
-  <scroll-view class="chip-scroll" scroll-x enable-flex>
-    <view
-      class="chip {{activeValue === '' ? 'active' : ''}}"
-      bindtap="selectValue"
-      data-value=""
-    >全部</view>
-    <view
-      wx:for="{{options}}"
-      wx:key="value"
-      class="chip {{activeValue === item.value ? 'active' : ''}}"
-      bindtap="selectValue"
-      data-value="{{item.value}}"
-    >{{item.label}}<text class="chip-count">{{item.count}}</text></view>
-  </scroll-view>
+    <!-- 筛选维度切换 -->
+    <view class="dim-tabs">
+      <view
+        class="dim-tab {{activeDim === 'bodyPart' ? 'active' : ''}}"
+        bindtap="setDim"
+        data-dim="bodyPart"
+      >身体部位</view>
+      <view
+        class="dim-tab {{activeDim === 'equipment' ? 'active' : ''}}"
+        bindtap="setDim"
+        data-dim="equipment"
+      >训练器械</view>
+      <view
+        class="dim-tab {{activeDim === 'target' ? 'active' : ''}}"
+        bindtap="setDim"
+        data-dim="target"
+      >目标肌群</view>
+    </view>
+
+    <!-- 维度下的可选项（横向滚动） -->
+    <scroll-view class="chip-scroll" scroll-x enable-flex>
+      <view
+        class="chip {{activeValue === '' ? 'active' : ''}}"
+        bindtap="selectValue"
+        data-value=""
+      >全部</view>
+      <view
+        wx:for="{{options}}"
+        wx:key="value"
+        class="chip {{activeValue === item.value ? 'active' : ''}}"
+        bindtap="selectValue"
+        data-value="{{item.value}}"
+      >{{item.label}}<text class="chip-count">{{item.count}}</text></view>
+    </scroll-view>
+  </view>
 
   <!-- 结果计数 -->
   <view class="count-row">
@@ -110,7 +154,85 @@
 
   <view wx:if="{{hasMore}}" class="load-more">上拉加载更多…</view>
 
+  <!-- 营养模块入口 -->
+  <view class="nutri-entry" bindtap="onGoNutrition">
+    <view class="nutri-entry-left">
+      <view class="nutri-ico ico ico-dumbbell"></view>
+      <view class="nutri-text">
+        <view class="nutri-title">营养食材查询</view>
+        <view class="nutri-sub">1000 种常见食材的热量与营养参考</view>
+      </view>
+    </view>
+    <text class="nutri-arrow">›</text>
+  </view>
+
   <view class="safe-bottom"></view>
+
+  <!-- 训练条件调整 -->
+  <view
+    class="pref-mask"
+    wx:if="{{preferencesExpanded}}"
+    catchtap="finishPreferences"
+    catchtouchmove="noop"
+  >
+    <view class="pref-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">调整训练条件</view>
+          <view class="sheet-sub">推荐会随选择立即更新</view>
+        </view>
+        <view class="sheet-close" bindtap="finishPreferences" aria-role="button" aria-label="关闭条件设置">×</view>
+      </view>
+
+      <scroll-view class="sheet-body" scroll-y>
+        <view class="pref-group">
+          <view class="pref-label">训练目标</view>
+          <view class="pref-options">
+            <view
+              wx:for="{{goalOptions}}"
+              wx:key="value"
+              class="pref-chip {{goal === item.value ? 'active' : ''}}"
+              bindtap="selectGoal"
+              data-value="{{item.value}}"
+              aria-role="button"
+              aria-checked="{{goal === item.value}}"
+            >{{item.label}}</view>
+          </view>
+        </view>
+        <view class="pref-group">
+          <view class="pref-label">可用器械</view>
+          <view class="pref-options">
+            <view
+              wx:for="{{equipmentOptions}}"
+              wx:key="value"
+              class="pref-chip {{equipment === item.value ? 'active' : ''}}"
+              bindtap="selectEquipment"
+              data-value="{{item.value}}"
+              aria-role="button"
+              aria-checked="{{equipment === item.value}}"
+            >{{item.label}}</view>
+          </view>
+        </view>
+        <view class="pref-group">
+          <view class="pref-label">训练难度</view>
+          <view class="pref-options">
+            <view
+              wx:for="{{levelOptions}}"
+              wx:key="value"
+              class="pref-chip {{level === item.value ? 'active' : ''}}"
+              bindtap="selectLevel"
+              data-value="{{item.value}}"
+              aria-role="button"
+              aria-checked="{{level === item.value}}"
+            >{{item.label}}</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <button class="sheet-done" bindtap="finishPreferences">查看更新后的推荐</button>
+    </view>
+  </view>
 
   <!-- 一键返回顶部 -->
   <view wx:if="{{showBackTop}}" class="back-top" bindtap="scrollToTop" aria-label="返回顶部">

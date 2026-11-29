@@ -1,17 +1,21 @@
 const plans = require('../../utils/plans.js');
+const profile = require('../../utils/profile.js');
+const training = require('../../utils/training.js');
 const favGuide = require('../../utils/favGuide.js');
 
 Page({
   data: {
     plans: [],
+    recommendedId: '',
     showBackTop: false
   },
 
   onLoad() {
-    this.setData({ plans: plans.PLANS });
+    this.refreshPlans();
   },
 
   onShow() {
+    this.refreshPlans();
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 1 });
     }
@@ -19,6 +23,18 @@ Page({
       const comp = this.selectComponent('#favGuide');
       favGuide.tryGuide(comp, { text: '把 FitFlow 放进「我的小程序」，下拉就能练，不用再搜。' });
     }
+  },
+
+  refreshPlans() {
+    const current = profile.getProfile();
+    const recommendation = training.recommendPlan(plans.PLANS, current);
+    const ordered = [recommendation].concat(
+      plans.PLANS.filter(plan => plan.id !== recommendation.id)
+    );
+    this.setData({
+      plans: ordered,
+      recommendedId: recommendation.id
+    });
   },
 
   onPageScroll(e) {

@@ -1,5 +1,6 @@
 const exercises = require('../../utils/exercises.js');
 const plans = require('../../utils/plans.js');
+const training = require('../../utils/training.js');
 const favGuide = require('../../utils/favGuide.js');
 
 Page({
@@ -14,7 +15,13 @@ Page({
       this.setData({ plan: null });
       return;
     }
-    const list = plan.exerciseIds.map(id => exercises.getById(id)).filter(Boolean);
+    const list = plan.exercises.map(block => {
+      const exercise = exercises.getById(block.exerciseId);
+      if (!exercise) return null;
+      return Object.assign({}, exercise, block, {
+        blockTarget: training.getBlockTargetText(block)
+      });
+    }).filter(Boolean);
     wx.setNavigationBarTitle({ title: plan.name });
     this.setData({ plan: plan, exercises: list });
   },
@@ -23,7 +30,9 @@ Page({
     const id = e.currentTarget.dataset.id;
     const idx = this.data.exercises.findIndex(it => it.id === id);
     if (idx > -1) {
-      this.setData({ [`exercises[${idx}]._err`]: true });
+      const patch = {};
+      patch['exercises[' + idx + ']._err'] = true;
+      this.setData(patch);
     }
   },
 
@@ -35,8 +44,11 @@ Page({
   startTrain() {
     const first = this.data.exercises[0];
     if (!first) return;
-    wx.showToast({ title: '开始第 1 个动作', icon: 'none' });
-    wx.navigateTo({ url: `/pages/detail/detail?id=${first.id}` });
+    wx.navigateTo({ url: `/pages/training/training?id=${this.data.plan.id}` });
+  },
+
+  goPlans() {
+    wx.navigateBack({ delta: 1 });
   },
 
   onShow() {

@@ -1,15 +1,16 @@
 <!-- 营养食材库：搜索 + 列表浏览（分包入口页） -->
+<app-header title="营养食材" back />
 <view class="page">
 
   <!-- 顶部标题 -->
   <view class="hero">
-    <view class="hero-title">营养食材库</view>
-    <view class="hero-sub">约 1000 种常见食材 · 每 100g 营养参考</view>
+    <view class="hero-title">食物营养速查</view>
+    <view class="hero-sub">按每 100g 查看热量、蛋白质和主要营养</view>
   </view>
 
   <!-- 搜索框 -->
   <view class="search-bar">
-    <text class="search-ico">🔍</text>
+    <view class="search-ico ico ico-search"></view>
     <input
       class="search-input"
       placeholder="搜索食材，如 鸡蛋 / 米饭 / 牛奶"
@@ -18,7 +19,9 @@
       confirm-type="search"
       bindinput="onSearch"
     />
-    <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">✕</view>
+    <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword" aria-label="清空搜索">
+      <view class="clear-ico ico ico-close"></view>
+    </view>
   </view>
 
   <!-- 结果计数 -->

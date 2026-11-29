@@ -1,29 +1,60 @@
 <!-- 我的：品牌概览 + 统计 + 关于 -->
+<app-header title="我的" />
 <view class="page">
 
   <!-- 品牌 Hero 卡 -->
   <view class="brand">
     <view class="brand-logo"><view class="ico ico-dumbbell bl-ico"></view></view>
     <view class="brand-name">FitFlow</view>
-    <view class="brand-tag">健身动作库 · 科学训练指南</view>
+    <view class="brand-tag">选一次计划，完成一次训练</view>
   </view>
 
   <!-- 统计 -->
   <view class="stats">
     <view class="stat">
-      <view class="stat-num ff-gradient-text">{{total}}</view>
-      <view class="stat-label">动作总数</view>
+      <view class="stat-num ff-brand-text">{{trainingCount}}</view>
+      <view class="stat-label">完成训练</view>
     </view>
     <view class="stat-divider"></view>
     <view class="stat">
-      <view class="stat-num">{{bodyPartCount}}</view>
-      <view class="stat-label">身体部位</view>
+      <view class="stat-num stat-text">{{lastTrainingLabel}}</view>
+      <view class="stat-label">最近训练</view>
     </view>
     <view class="stat-divider"></view>
     <view class="stat">
       <view class="stat-num">{{favCount}}</view>
       <view class="stat-label">我的收藏</view>
     </view>
+  </view>
+
+  <!-- 训练记录 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="sec-title">最近训练</view>
+      <view class="section-action" bindtap="goPlans">去训练</view>
+    </view>
+    <view class="record-list" wx:if="{{recentRecords.length > 0}}">
+      <view class="record-row" wx:for="{{recentRecords}}" wx:key="id">
+        <view class="record-main">
+          <view class="record-name">{{item.planName}}</view>
+          <view class="record-date">{{item.dateLabel}}</view>
+        </view>
+        <view class="record-duration">{{item.durationLabel}}</view>
+      </view>
+    </view>
+    <view class="record-empty" wx:else>
+      <view class="record-empty-title">还没有训练记录</view>
+      <view class="record-empty-sub">完成第一套计划后，会在这里保留最近 30 次训练。</view>
+      <button class="record-cta" bindtap="goPlans">选择今日计划</button>
+    </view>
+  </view>
+
+  <view class="section link-row" bindtap="goFavorites">
+    <view>
+      <view class="link-row-title">我的收藏</view>
+      <view class="link-row-sub">当前设备已收藏 {{favCount}} 个动作</view>
+    </view>
+    <view class="link-row-arrow ico ico-chevron"></view>
   </view>
 
   <!-- 关于数据源 -->
@@ -34,6 +65,7 @@
       <text class="link" bindtap="openRepo">exercises-dataset</text>，涵盖
       {{total}} 个训练动作，支持按身体部位、训练器械与目标肌群多维度检索。
     </view>
+    <view class="storage-note">训练记录与收藏目前只保存在当前设备，清理缓存后可能丢失。</view>
     <view class="attr">演示媒体版权归属
       <text class="link" bindtap="openGymvisual">Gym visual</text>，仅作学习展示之用。
     </view>

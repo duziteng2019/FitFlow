@@ -1,80 +1,84 @@
-/* 营养食材库 · 列表页（自包含样式，主绿 #00C896 与 FitFlow 一致） */
+/* 营养食材库 · 列表页 */
 .page {
-  padding: 0 24rpx;
+  padding: 0 var(--ff-page-gutter);
   min-height: 100vh;
-  background: #F4F6F9;
+  background: var(--ff-color-background);
 }
 
 .hero {
   position: relative;
-  padding: 36rpx 8rpx 18rpx;
+  padding: var(--ff-sp-7) var(--ff-sp-2) var(--ff-sp-5);
 }
 .hero-title {
   font-size: 48rpx;
   font-weight: 800;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
   letter-spacing: 1rpx;
 }
 .hero-sub {
   margin-top: 10rpx;
   font-size: 26rpx;
-  color: #9AA3B2;
+  color: var(--ff-color-text-muted);
 }
 
 /* 搜索框 */
 .search-bar {
   display: flex;
   align-items: center;
-  background: #FFFFFF;
-  border-radius: 999rpx;
+  background: var(--ff-color-surface);
+  border-radius: var(--ff-r-xl);
   padding: 0 24rpx;
-  height: 80rpx;
-  box-shadow: 0 4rpx 16rpx rgba(22, 28, 45, 0.06);
-  border: 2rpx solid transparent;
+  height: 88rpx;
+  box-shadow: var(--ff-shadow-sm);
+  border: 2rpx solid var(--ff-color-border);
 }
 .search-bar:active {
-  border-color: #9FE9D4;
+  border-color: var(--ff-color-brand);
 }
 .search-ico {
-  font-size: 30rpx;
+  width: 30rpx;
+  height: 30rpx;
   margin-right: 12rpx;
   opacity: 0.6;
 }
 .search-input {
   flex: 1;
   font-size: 28rpx;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
 }
 .search-ph {
-  color: #B6BECB;
+  color: var(--ff-color-text-muted);
 }
 .search-clear {
-  width: 40rpx;
-  height: 40rpx;
+  width: 88rpx;
+  height: 88rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #EDEFF3;
-  color: #9AA3B2;
-  font-size: 24rpx;
+  background: var(--ff-color-surface-secondary);
+  color: var(--ff-color-text-muted);
+}
+.clear-ico {
+  width: 24rpx;
+  height: 24rpx;
 }
 
 /* 计数 */
 .count-row {
   display: flex;
   align-items: baseline;
-  padding: 26rpx 6rpx 10rpx;
+  padding: var(--ff-sp-6) var(--ff-sp-1) var(--ff-sp-3);
 }
 .count-num {
   font-size: 40rpx;
   font-weight: 800;
-  color: #00A87C;
+  color: var(--ff-color-brand);
 }
 .count-label {
   margin-left: 10rpx;
   font-size: 26rpx;
-  color: #9AA3B2;
+  color: var(--ff-color-text-secondary);
 }
 
 /* 列表 */
@@ -85,16 +89,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #FFFFFF;
-  border-radius: 20rpx;
-  padding: 24rpx 26rpx;
-  margin-bottom: 18rpx;
-  box-shadow: 0 4rpx 16rpx rgba(22, 28, 45, 0.05);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  background: var(--ff-color-surface);
+  border: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-lg);
+  padding: var(--ff-sp-6);
+  margin-bottom: var(--ff-sp-4);
+  box-shadow: var(--ff-shadow-sm);
+  transition: transform var(--ff-tr-fast), opacity var(--ff-tr-fast);
 }
 .row:active {
   transform: translateY(2rpx) scale(0.985);
-  box-shadow: 0 6rpx 20rpx rgba(22, 28, 45, 0.1);
+  opacity: 0.9;
 }
 .row-main {
   flex: 1;
@@ -104,15 +109,15 @@
 .row-name {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .row-sub {
   margin-top: 6rpx;
-  font-size: 22rpx;
-  color: #B6BECB;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-color-text-muted);
 }
 .row-right {
   flex: none;
@@ -126,12 +131,12 @@
 .kcal-num {
   font-size: 34rpx;
   font-weight: 800;
-  color: #00A87C;
+  color: var(--ff-color-brand);
 }
 .kcal-unit {
   margin-left: 4rpx;
-  font-size: 20rpx;
-  color: #9AA3B2;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-color-text-muted);
 }
 .row-macros {
   margin-top: 8rpx;
@@ -139,8 +144,8 @@
   gap: 12rpx;
 }
 .macro {
-  font-size: 20rpx;
-  color: #9AA3B2;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-color-text-muted);
 }
 
 /* 空状态 */
@@ -150,20 +155,20 @@
 }
 .empty-text {
   font-size: 32rpx;
-  color: #1A1F2D;
+  color: var(--ff-color-text);
   font-weight: 600;
 }
 .empty-sub {
   margin-top: 8rpx;
   font-size: 26rpx;
-  color: #B6BECB;
+  color: var(--ff-color-text-muted);
 }
 
 .load-more {
   text-align: center;
   padding: 28rpx 0 8rpx;
   font-size: 26rpx;
-  color: #B6BECB;
+  color: var(--ff-color-text-muted);
 }
 
 .safe-bottom {
@@ -173,8 +178,8 @@
 /* ODbL 署名 */
 .attribution {
   text-align: center;
-  font-size: 22rpx;
-  color: #B6BECB;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-color-text-muted);
   padding: 16rpx 0 28rpx;
   line-height: 1.5;
 }
