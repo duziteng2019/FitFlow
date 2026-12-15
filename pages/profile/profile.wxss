@@ -78,6 +78,106 @@
   background: var(--ff-line);
 }
 
+/* ---------- 本周训练 ---------- */
+.week-summary {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+}
+.week-summary-num {
+  font-size: 72rpx;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ff-color-brand);
+}
+.week-summary-goal {
+  font-size: var(--ff-fs-lg);
+  font-weight: 600;
+  color: var(--ff-ink-400);
+}
+.week-summary-info {
+  margin-left: 26rpx;
+}
+.week-summary-label {
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-ink-500);
+}
+.week-summary-streak {
+  margin-top: 6rpx;
+  font-size: var(--ff-fs-base);
+  font-weight: 600;
+  color: var(--ff-ink-400);
+}
+.week-summary-streak.on {
+  color: var(--ff-color-brand);
+}
+.week-summary-best {
+  margin-top: 4rpx;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-ink-400);
+}
+.week-bar {
+  margin-top: 22rpx;
+  height: 10rpx;
+  overflow: hidden;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-line);
+}
+.week-bar-fill {
+  height: 100%;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-color-brand);
+  transition: width var(--ff-tr);
+}
+.week-days {
+  display: flex;
+  margin-top: 22rpx;
+}
+.week-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.week-day-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--ff-line);
+}
+.week-day.done .week-day-dot {
+  background: var(--ff-color-brand);
+}
+.week-day.today .week-day-dot {
+  box-shadow: 0 0 0 6rpx var(--ff-primary-50);
+}
+.week-day-label {
+  margin-top: 10rpx;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-ink-400);
+}
+.week-day.today .week-day-label {
+  color: var(--ff-color-brand);
+  font-weight: 700;
+}
+.week-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.week-hint {
+  flex: 1;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-ink-400);
+}
+.week-report-link {
+  margin-left: var(--ff-sp-3);
+  font-size: var(--ff-fs-xs);
+  font-weight: 600;
+  color: var(--ff-primary-700);
+}
+
 /* ---------- 区块卡片 ---------- */
 .section {
   background: var(--ff-surface);

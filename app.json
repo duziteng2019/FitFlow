@@ -2,6 +2,10 @@
   "pages": [
     "pages/index/index",
     "pages/plans/plans",
+    "pages/records/records",
+    "pages/collection/collection",
+    "pages/beginner-plan/beginner-plan",
+    "pages/weekly-report/weekly-report",
     "pages/detail/detail",
     "pages/plan-detail/plan-detail",
     "pages/training/training",
@@ -31,8 +35,8 @@
         "text": "训练计划"
       },
       {
-        "pagePath": "pages/favorites/favorites",
-        "text": "收藏"
+        "pagePath": "pages/records/records",
+        "text": "记录"
       },
       {
         "pagePath": "pages/profile/profile",
@@ -55,6 +59,7 @@
   "__usePrivacyCheck__": true,
   "usingComponents": {
     "app-header": "/components/app-header/app-header",
-    "fav-guide": "/components/fav-guide/fav-guide"
+    "fav-guide": "/components/fav-guide/fav-guide",
+    "weekly-plan": "/components/weekly-plan/weekly-plan"
   }
 }

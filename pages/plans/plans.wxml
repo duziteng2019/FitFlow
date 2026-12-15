@@ -4,7 +4,27 @@
 
   <view class="hero-head">
     <view class="hero-title">选择今日计划</view>
-    <view class="hero-sub">按你的目标、器械和难度推荐，首次完成只需 8 至 25 分钟</view>
+    <view class="hero-sub">按你的目标、可用时间、器械和难度推荐，首次完成只需 8 至 25 分钟</view>
+  </view>
+
+  <!-- 每周 3 练 -->
+  <view class="weekly-block" wx:if="{{weeklyPlan}}">
+    <weekly-plan
+      sessions="{{weeklyPlan.sessions}}"
+      completed="{{weeklyPlan.completed}}"
+      total="{{weeklyPlan.total}}"
+      bind:start="onWeeklyStart"
+      bind:open="onWeeklyOpen"
+    />
+  </view>
+
+  <!-- 7 天入门计划入口 -->
+  <view class="beginner-entry" bindtap="goBeginnerPlan" aria-role="button">
+    <view class="beginner-entry-main">
+      <view class="beginner-entry-title">7 天入门计划</view>
+      <view class="beginner-entry-sub">每天 10–15 分钟，先把训练习惯建立起来</view>
+    </view>
+    <view class="beginner-entry-arrow">›</view>
   </view>
 
   <view class="plan-list">
@@ -42,4 +62,7 @@
 
   <!-- 收藏引导（添加到「我的小程序」） -->
   <fav-guide id="favGuide" />
+
+  <!-- 品牌分享图画布（离屏） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
 </view>

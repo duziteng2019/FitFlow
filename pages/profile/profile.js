@@ -1,6 +1,8 @@
 const exercises = require('../../utils/exercises.js');
 const favGuide = require('../../utils/favGuide.js');
 const records = require('../../utils/records.js');
+const stats = require('../../utils/stats.js');
+const analytics = require('../../utils/analytics.js');
 
 const FAV_KEY = 'ff_favorites';
 function getFavs() {
@@ -13,16 +15,38 @@ Page({
     favCount: 0,
     trainingCount: 0,
     lastTrainingLabel: '暂未训练',
+    streak: 0,
+    streakLabel: '今天开始',
+    bestStreak: 0,
+    bestStreakLabel: '',
+    weekSessions: 0,
+    weekGoal: 3,
+    weekPercent: 0,
+    weekDone: false,
+    weekHint: '再完成 3 次达标',
+    weekDaysList: [],
     recentRecords: []
   },
 
   onShow() {
-    const history = records.getRecords().map(records.decorateRecord);
+    const rawRecords = records.getRecords();
+    const history = rawRecords.map(records.decorateRecord);
+    const week = stats.getStats(rawRecords);
     this.setData({
       total: exercises.EXERCISES.length,
       favCount: getFavs().length,
       trainingCount: history.length,
       lastTrainingLabel: history.length ? history[0].dateLabel.split(' ')[0] : '暂未训练',
+      streak: week.streak,
+      streakLabel: week.streakLabel,
+      bestStreak: week.bestStreak,
+      bestStreakLabel: week.bestStreakLabel,
+      weekSessions: week.weekSessions,
+      weekGoal: week.weekGoal,
+      weekPercent: week.weekPercent,
+      weekDone: week.weekDone,
+      weekHint: week.weekHint,
+      weekDaysList: week.weekDaysList,
       recentRecords: history.slice(0, 5)
     });
 
@@ -45,8 +69,17 @@ Page({
     wx.switchTab({ url: '/pages/plans/plans' });
   },
 
+  goWeeklyReport() {
+    analytics.track('weekly_report_open', { from: 'profile' });
+    wx.navigateTo({ url: '/pages/weekly-report/weekly-report' });
+  },
+
   goFavorites() {
-    wx.switchTab({ url: '/pages/favorites/favorites' });
+    wx.navigateTo({ url: '/pages/favorites/favorites' });
+  },
+
+  goRecords() {
+    wx.switchTab({ url: '/pages/records/records' });
   },
 
   // 转发给好友：个人中心无独立内容，落地到动作库首页

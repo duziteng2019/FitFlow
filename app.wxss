@@ -258,3 +258,13 @@ button {
   font-size: var(--ff-fs-base);
   color: var(--ff-color-text-muted);
 }
+
+/* 离屏分享图画布：不参与布局，仅供 Canvas 2D 生成分享图 */
+.share-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 375px;
+  height: 300px;
+  pointer-events: none;
+}

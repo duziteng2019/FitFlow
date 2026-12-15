@@ -70,6 +70,14 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F6B50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12,7v5l3.5,2'/%3E%3C/svg%3E");
 }
 
+/* ---- 记录（清单） ---- */
+.ico-history {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366706B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9,6h11M9,12h11M9,18h11'/%3E%3Cpath d='M3.5,6l1.2,1.2L7,4.8'/%3E%3Cpath d='M3.5,12l1.2,1.2L7,10.8'/%3E%3Cpath d='M3.5,18l1.2,1.2L7,16.8'/%3E%3C/svg%3E");
+}
+.ico-history--on {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F6B50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9,6h11M9,12h11M9,18h11'/%3E%3Cpath d='M3.5,6l1.2,1.2L7,4.8'/%3E%3Cpath d='M3.5,12l1.2,1.2L7,10.8'/%3E%3Cpath d='M3.5,18l1.2,1.2L7,16.8'/%3E%3C/svg%3E");
+}
+
 /* ---- 箭头（导航） ---- */
 .ico-chevron {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366706B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9,6l6,6-6,6'/%3E%3C/svg%3E");

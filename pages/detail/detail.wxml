@@ -52,6 +52,21 @@
     <view class="no-steps" wx:else>暂无分步说明</view>
   </view>
 
+  <!-- 动作说明与常见问题：补充可被搜索索引的正文 -->
+  <view class="section">
+    <view class="sec-title">关于这个动作</view>
+    <view class="about-text">
+      {{displayName}}主要锻炼{{ex.targetLabel}}，属于{{ex.bodyPartLabel}}动作，使用{{ex.equipmentLabel}}完成。
+      下面整理了动作要点和常见问题，帮助你判断这个动作是否适合今天的训练。
+    </view>
+    <view class="faq" wx:if="{{faqs.length > 0}}">
+      <view class="faq-item" wx:for="{{faqs}}" wx:key="q">
+        <view class="faq-q">{{item.q}}</view>
+        <view class="faq-a">{{item.a}}</view>
+      </view>
+    </view>
+  </view>
+
   <!-- 媒体来源 -->
   <view class="attr">媒体来源：{{ex.attribution}}</view>
 

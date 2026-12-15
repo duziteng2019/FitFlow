@@ -1,5 +1,6 @@
 const exercises = require('../../utils/exercises.js');
 const favGuide = require('../../utils/favGuide.js');
+const analytics = require('../../utils/analytics.js');
 
 const FAV_KEY = 'ff_favorites';
 function getFavs() {
@@ -9,18 +10,50 @@ function setFavs(arr) {
   wx.setStorageSync(FAV_KEY, arr);
 }
 
+// 生成详情页的说明与常见问题：既是给用户看的补充信息，也是可被搜索索引的正文。
+function buildFaqs(ex, name) {
+  const faqs = [];
+  const muscles = (ex.secondaryMusclesLabel || []).join('、');
+  faqs.push({
+    q: name + '练哪里？',
+    a: '主要刺激' + ex.targetLabel + (muscles ? '，同时会带动' + muscles : '') + '。'
+  });
+  faqs.push({
+    q: name + '需要什么器械？',
+    a: '使用' + ex.equipmentLabel + '完成，属于' + ex.bodyPartLabel + '训练动作。'
+  });
+  if (ex.steps && ex.steps.length > 0) {
+    faqs.push({
+      q: name + '怎么做？',
+      a: ex.steps.slice(0, 2).join('。') + '。'
+    });
+  }
+  return faqs;
+}
+
 Page({
   data: {
     ex: null,
-    fav: false
+    fav: false,
+    displayName: '',
+    faqs: []
   },
 
   onLoad(query) {
     const ex = exercises.getById(query.id);
     if (ex) {
-      wx.setNavigationBarTitle({ title: ex.nameZh || ex.name });
+      const displayName = ex.nameZh || ex.name || '健身动作';
+      wx.setNavigationBarTitle({ title: displayName + '标准动作图解' });
+      analytics.track('exercise_view', { exercise_id: ex.id, name: displayName });
+      this.setData({
+        ex: ex,
+        fav: getFavs().indexOf(query.id) > -1,
+        displayName: displayName,
+        faqs: buildFaqs(ex, displayName)
+      });
+    } else {
+      this.setData({ ex: null, fav: false, faqs: [] });
     }
-    this.setData({ ex, fav: getFavs().indexOf(query.id) > -1 });
     // P2 浏览计数：每查看一个动作详情 +1
     favGuide.incBrowsedCount();
   },
@@ -42,6 +75,7 @@ Page({
     const next = has ? favs.filter(x => x !== id) : favs.concat(id);
     setFavs(next);
     this.setData({ fav: !has });
+    analytics.track(has ? 'favorite_remove' : 'favorite_add', { exercise_id: id });
     wx.showToast({ title: has ? '已取消收藏' : '已收藏', icon: 'none' });
     // P0：首次收藏成功，趁正向时刻引导添加到我的小程序（轻量模态）
     if (!has) {
@@ -58,6 +92,7 @@ Page({
   // 转发给好友：携带动作 id，打开直达对应动作详情
   onShareAppMessage() {
     const ex = this.data.ex;
+    analytics.track('share_menu', { page: 'detail', exercise_id: ex ? ex.id : '' });
     if (!ex || !ex.id) {
       return { title: 'FitFlow 健身动作库', path: 'pages/index/index' };
     }

@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'ff_training_records';
-const MAX_RECORDS = 30;
+const MAX_RECORDS = 120;
 
 function parseRecords(raw) {
   try {
@@ -39,7 +39,9 @@ function formatRecordDate(timestamp) {
 function createRecord(input) {
   const completedAt = input.completedAt || Date.now();
   const startedAt = input.startedAt || completedAt;
-  const durationSeconds = Math.max(0, Math.round((completedAt - startedAt) / 1000));
+  const durationSeconds = typeof input.durationSeconds === 'number'
+    ? Math.max(0, Math.round(input.durationSeconds))
+    : Math.max(0, Math.round((completedAt - startedAt) / 1000));
   return {
     id: input.planId + '-' + completedAt,
     planId: input.planId,
@@ -47,7 +49,10 @@ function createRecord(input) {
     completedAt: completedAt,
     durationSeconds: durationSeconds,
     completedExercises: input.completedExercises || 0,
-    totalExercises: input.totalExercises || 0
+    totalExercises: input.totalExercises || 0,
+    completedSets: input.completedSets || 0,
+    totalSets: input.totalSets || 0,
+    setRecords: Array.isArray(input.setRecords) ? input.setRecords : []
   };
 }
 
@@ -72,7 +77,10 @@ function saveRecord(record) {
 function decorateRecord(record) {
   return Object.assign({}, record, {
     durationLabel: formatDuration(record.durationSeconds),
-    dateLabel: formatRecordDate(record.completedAt)
+    dateLabel: formatRecordDate(record.completedAt),
+    setsLabel: record.totalSets
+      ? (record.completedSets || 0) + '/' + record.totalSets + ' 组'
+      : ''
   });
 }
 

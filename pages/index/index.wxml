@@ -7,6 +7,22 @@
     <view class="today-kicker">FITFLOW · 今日训练</view>
     <view class="today-title">今天练什么</view>
     <view class="today-sub">用 8 至 25 分钟完成一次真正可执行的训练</view>
+
+    <!-- 本周进度：给回访一个可见的理由 -->
+    <view class="week-strip" bindtap="goWeeklyReport" aria-role="button">
+      <view class="week-strip-top">
+        <view class="week-strip-main">
+          <text class="week-strip-label">本周</text>
+          <text class="week-strip-count">{{weekSessions}}/{{weekGoal}} 次</text>
+          <text wx:if="{{weekDone}}" class="week-strip-done">已达标</text>
+        </view>
+        <view class="week-strip-streak {{streak > 0 ? 'on' : ''}}">{{streakLabel}}</view>
+      </view>
+      <view class="week-strip-bar">
+        <view class="week-strip-fill" style="width: {{weekPercent}}%"></view>
+      </view>
+      <view class="week-strip-foot">查看本周周报 ›</view>
+    </view>
   </view>
 
   <view class="recommend-head">
@@ -17,7 +33,7 @@
       aria-role="button"
       aria-expanded="{{preferencesExpanded}}"
     >
-      <text>{{goalLabel}} · {{equipmentLabel}} · {{levelLabel}}</text>
+      <text>{{goalLabel}} · {{equipmentLabel}} · {{levelLabel}} · {{timeLabel}}</text>
       <text class="preference-adjust">调整</text>
     </view>
   </view>
@@ -42,6 +58,45 @@
     </view>
   </view>
 
+  <!-- 每周 3 练 -->
+  <view class="weekly-block" wx:if="{{weeklyPlan}}">
+    <weekly-plan
+      sessions="{{weeklyPlan.sessions}}"
+      completed="{{weeklyPlan.completed}}"
+      total="{{weeklyPlan.total}}"
+      bind:start="onWeeklyStart"
+      bind:open="onWeeklyOpen"
+    />
+  </view>
+
+  <!-- 7 天入门计划入口 -->
+  <view class="beginner-entry" bindtap="goBeginnerPlan" aria-role="button">
+    <view class="beginner-entry-main">
+      <view class="beginner-entry-title">7 天入门计划</view>
+      <view class="beginner-entry-sub">每天 10–15 分钟，先把训练习惯建立起来</view>
+    </view>
+    <view class="beginner-entry-arrow">›</view>
+  </view>
+
+  <!-- 热门专题：可被搜索索引的聚合入口 -->
+  <view class="topic-head">
+    <view class="library-title">热门专题</view>
+    <view class="library-total">按目标快速开始</view>
+  </view>
+  <view class="topic-grid">
+    <view
+      class="topic-card"
+      wx:for="{{topics}}"
+      wx:key="id"
+      bindtap="goCollection"
+      data-id="{{item.id}}"
+      aria-role="button"
+    >
+      <view class="topic-name">{{item.short}}</view>
+      <view class="topic-sub">{{item.count}} 个动作</view>
+    </view>
+  </view>
+
   <!-- 动作库 -->
   <view class="library-head">
     <view class="library-title">动作库</view>
@@ -59,6 +114,7 @@
         value="{{keyword}}"
         confirm-type="search"
         bindinput="onSearch"
+        bindconfirm="onSearchConfirm"
       />
       <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword" aria-label="清空搜索">
         <view class="sc-x ico ico-close"></view>
@@ -166,6 +222,18 @@
     <text class="nutri-arrow">›</text>
   </view>
 
+  <!-- 动作库说明：补充可被搜索索引的正文内容 -->
+  <view class="about-library">
+    <view class="about-title">关于 FitFlow 动作库</view>
+    <view class="about-p">
+      FitFlow 收录 1324 个健身动作，覆盖胸、背、腿、肩、手臂、核心等身体部位，支持按训练器械和目标肌群筛选。
+      每个动作都配有动态图解和分步要领，适合居家徒手、哑铃训练和健身房使用。
+    </view>
+    <view class="about-p">
+      不知道今天练什么，可以从上面的「今日训练」直接开始；想按目标找动作，可以进入「练胸」「腹肌」「哑铃」「拉伸」等专题。
+    </view>
+  </view>
+
   <view class="safe-bottom"></view>
 
   <!-- 训练条件调整 -->
@@ -228,6 +296,20 @@
             >{{item.label}}</view>
           </view>
         </view>
+        <view class="pref-group">
+          <view class="pref-label">可用时间</view>
+          <view class="pref-options">
+            <view
+              wx:for="{{timeOptions}}"
+              wx:key="value"
+              class="pref-chip {{time === item.value ? 'active' : ''}}"
+              bindtap="selectTime"
+              data-value="{{item.value}}"
+              aria-role="button"
+              aria-checked="{{time === item.value}}"
+            >{{item.label}}</view>
+          </view>
+        </view>
       </scroll-view>
 
       <button class="sheet-done" bindtap="finishPreferences">查看更新后的推荐</button>
@@ -241,4 +323,7 @@
 
   <!-- 收藏引导（添加到「我的小程序」） -->
   <fav-guide id="favGuide" />
+
+  <!-- 品牌分享图画布（离屏） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
 </view>

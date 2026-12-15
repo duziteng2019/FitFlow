@@ -31,6 +31,104 @@
   color: var(--ff-ink-500);
 }
 
+/* ---------- 每周 3 练 ---------- */
+.weekly-block {
+  margin-top: var(--ff-sp-5);
+}
+
+/* ---------- 7 天入门计划入口 ---------- */
+.beginner-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--ff-sp-4);
+  padding: var(--ff-sp-5) var(--ff-sp-6);
+  background: var(--ff-primary-50);
+  border: 2rpx solid var(--ff-primary-100);
+  border-radius: var(--ff-r-lg);
+}
+.beginner-entry:active {
+  opacity: 0.85;
+}
+.beginner-entry-title {
+  font-size: var(--ff-fs-lg);
+  font-weight: 700;
+  color: var(--ff-primary-700);
+}
+.beginner-entry-sub {
+  margin-top: 6rpx;
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-primary-700);
+  opacity: 0.85;
+}
+.beginner-entry-arrow {
+  margin-left: var(--ff-sp-3);
+  font-size: 40rpx;
+  color: var(--ff-primary-700);
+}
+
+/* ---------- 本周进度 ---------- */
+.week-strip {
+  margin-top: var(--ff-sp-5);
+  padding: var(--ff-sp-4) var(--ff-sp-5);
+  background: var(--ff-surface);
+  border: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-lg);
+}
+.week-strip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.week-strip-main {
+  display: flex;
+  align-items: baseline;
+}
+.week-strip-label {
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-ink-500);
+}
+.week-strip-count {
+  margin-left: 8rpx;
+  font-size: var(--ff-fs-base);
+  font-weight: 700;
+  color: var(--ff-ink-900);
+}
+.week-strip-done {
+  margin-left: 10rpx;
+  font-size: var(--ff-fs-xs);
+  font-weight: 700;
+  color: var(--ff-color-brand);
+}
+.week-strip-streak {
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-ink-400);
+}
+.week-strip-streak.on {
+  color: var(--ff-color-brand);
+  font-weight: 700;
+}
+.week-strip-bar {
+  margin-top: 12rpx;
+  height: 8rpx;
+  overflow: hidden;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-line);
+}
+.week-strip-fill {
+  height: 100%;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-color-brand);
+  transition: width var(--ff-tr);
+}
+.week-strip-foot {
+  margin-top: 8rpx;
+  text-align: right;
+  font-size: var(--ff-fs-xs);
+  font-weight: 600;
+  color: var(--ff-primary-700);
+}
+
 .recommend-head {
   display: flex;
   align-items: center;
@@ -591,4 +689,61 @@
   font-size: 40rpx;
   color: var(--ff-color-on-brand);
   opacity: 0.9;
+}
+
+/* ---------- 热门专题 ---------- */
+.topic-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: var(--ff-sp-5);
+  padding: 0 var(--ff-sp-1) var(--ff-sp-3);
+}
+.topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.topic-card {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 14rpx 22rpx;
+  background: var(--ff-surface);
+  border: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-full);
+  transition: background var(--ff-tr-fast), transform var(--ff-tr-fast);
+}
+.topic-card:active {
+  background: var(--ff-color-surface-secondary);
+  transform: scale(0.985);
+}
+.topic-name {
+  font-size: var(--ff-fs-base);
+  font-weight: 700;
+  color: var(--ff-ink-900);
+}
+.topic-sub {
+  margin-left: 8rpx;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-ink-400);
+}
+
+/* ---------- 动作库说明（搜索正文） ---------- */
+.about-library {
+  margin-top: var(--ff-sp-6);
+  padding: var(--ff-sp-6);
+  background: var(--ff-surface);
+  border: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-lg);
+}
+.about-title {
+  font-size: var(--ff-fs-lg);
+  font-weight: 700;
+  color: var(--ff-ink-900);
+}
+.about-p {
+  margin-top: var(--ff-sp-3);
+  font-size: var(--ff-fs-sm);
+  line-height: 1.75;
+  color: var(--ff-ink-500);
 }

@@ -8,7 +8,7 @@ Component({
     list: [
       { pagePath: '/pages/index/index', text: '动作库', icon: 'ico-lib', iconOn: 'ico-lib--on' },
       { pagePath: '/pages/plans/plans', text: '训练计划', icon: 'ico-calendar', iconOn: 'ico-calendar--on' },
-      { pagePath: '/pages/favorites/favorites', text: '收藏', icon: 'ico-heart-o', iconOn: 'ico-heart--on' },
+      { pagePath: '/pages/records/records', text: '记录', icon: 'ico-history', iconOn: 'ico-history--on' },
       { pagePath: '/pages/profile/profile', text: '我的', icon: 'ico-user', iconOn: 'ico-user--on' }
     ]
   },

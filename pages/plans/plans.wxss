@@ -34,6 +34,42 @@
   color: var(--ff-ink-500);
 }
 
+/* ---------- 每周 3 练 ---------- */
+.weekly-block {
+  margin-top: var(--ff-sp-4);
+}
+
+/* ---------- 7 天入门计划入口 ---------- */
+.beginner-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--ff-sp-4);
+  padding: var(--ff-sp-5) var(--ff-sp-6);
+  background: var(--ff-primary-50);
+  border: 2rpx solid var(--ff-primary-100);
+  border-radius: var(--ff-r-lg);
+}
+.beginner-entry:active {
+  opacity: 0.85;
+}
+.beginner-entry-title {
+  font-size: var(--ff-fs-lg);
+  font-weight: 700;
+  color: var(--ff-primary-700);
+}
+.beginner-entry-sub {
+  margin-top: 6rpx;
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-primary-700);
+  opacity: 0.85;
+}
+.beginner-entry-arrow {
+  margin-left: var(--ff-sp-3);
+  font-size: 40rpx;
+  color: var(--ff-primary-700);
+}
+
 /* ---------- 计划卡片 ---------- */
 .plan-list {
   margin-top: var(--ff-sp-4);

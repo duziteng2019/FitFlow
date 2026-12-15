@@ -27,24 +27,61 @@
     </view>
   </view>
 
+  <!-- 本周训练进度 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="sec-title">本周训练</view>
+      <view class="section-action" bindtap="goPlans">{{weekDone ? '再练一次' : '去训练'}}</view>
+    </view>
+
+    <view class="week-summary">
+      <view class="week-summary-num">{{weekSessions}}<text class="week-summary-goal">/{{weekGoal}}</text></view>
+      <view class="week-summary-info">
+        <view class="week-summary-label">本周完成次数</view>
+        <view class="week-summary-streak {{streak > 0 ? 'on' : ''}}">{{streakLabel}}</view>
+        <view wx:if="{{bestStreakLabel}}" class="week-summary-best">{{bestStreakLabel}}</view>
+      </view>
+    </view>
+
+    <view class="week-bar">
+      <view class="week-bar-fill" style="width: {{weekPercent}}%"></view>
+    </view>
+
+    <view class="week-days">
+      <view
+        wx:for="{{weekDaysList}}"
+        wx:key="key"
+        class="week-day {{item.done ? 'done' : ''}} {{item.today ? 'today' : ''}}"
+      >
+        <view class="week-day-dot"></view>
+        <view class="week-day-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="week-hint-row">
+      <view class="week-hint">{{weekHint}}</view>
+      <view class="week-report-link" bindtap="goWeeklyReport">查看周报 ›</view>
+    </view>
+  </view>
+
   <!-- 训练记录 -->
   <view class="section">
     <view class="section-head">
       <view class="sec-title">最近训练</view>
-      <view class="section-action" bindtap="goPlans">去训练</view>
+      <view class="section-action" bindtap="goRecords">查看记录</view>
     </view>
     <view class="record-list" wx:if="{{recentRecords.length > 0}}">
       <view class="record-row" wx:for="{{recentRecords}}" wx:key="id">
         <view class="record-main">
           <view class="record-name">{{item.planName}}</view>
-          <view class="record-date">{{item.dateLabel}}</view>
+          <view class="record-date">{{item.dateLabel}}<text wx:if="{{item.setsLabel}}"> · {{item.setsLabel}}</text></view>
         </view>
         <view class="record-duration">{{item.durationLabel}}</view>
       </view>
     </view>
     <view class="record-empty" wx:else>
       <view class="record-empty-title">还没有训练记录</view>
-      <view class="record-empty-sub">完成第一套计划后，会在这里保留最近 30 次训练。</view>
+      <view class="record-empty-sub">完成第一套计划后，会在这里保留最近 120 次训练。</view>
       <button class="record-cta" bindtap="goPlans">选择今日计划</button>
     </view>
   </view>

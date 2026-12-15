@@ -155,6 +155,36 @@
   color: var(--ff-ink-400);
 }
 
+/* ---------- 动作说明与常见问题 ---------- */
+.about-text {
+  font-size: var(--ff-fs-base);
+  line-height: 1.75;
+  color: var(--ff-ink-500);
+}
+.faq {
+  margin-top: var(--ff-sp-4);
+  border-top: 2rpx solid var(--ff-line);
+}
+.faq-item {
+  padding: var(--ff-sp-4) 0;
+  border-bottom: 2rpx solid var(--ff-line);
+}
+.faq-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.faq-q {
+  font-size: var(--ff-fs-base);
+  font-weight: 700;
+  color: var(--ff-ink-900);
+}
+.faq-a {
+  margin-top: 8rpx;
+  font-size: var(--ff-fs-sm);
+  line-height: 1.7;
+  color: var(--ff-ink-500);
+}
+
 /* ---------- 媒体来源 ---------- */
 .attr {
   margin: 28rpx 8rpx 0;

@@ -5,6 +5,12 @@
     <view class="step-count">动作 {{currentIndex + 1}} / {{exercises.length}}</view>
   </view>
 
+  <!-- 断点续练提示 -->
+  <view class="resume-banner" wx:if="{{resumed}}">
+    <view class="resume-text">{{resumeLabel}}</view>
+    <view class="resume-action" bindtap="restartSession" aria-role="button">重新开始</view>
+  </view>
+
   <view class="progress-track" aria-label="训练进度 {{progress}}%">
     <view class="progress-fill" style="width: {{progress}}%;"></view>
   </view>
@@ -26,15 +32,78 @@
       <view class="exercise-meta">{{currentExercise.bodyPartLabel}} · {{currentExercise.targetLabel}}</view>
     </view>
 
-    <view class="prep-card" wx:if="{{currentIndex === 0}}">
+    <view class="prep-card" wx:if="{{currentIndex === 0 && currentSetNumber === 1}}">
       <view class="prep-title">开始前热身</view>
       <view class="prep-text">{{plan.warmup}}</view>
     </view>
 
     <view class="target-card">
-      <view class="target-main">{{blockTarget}}</view>
-      <view class="target-rest">动作后休息 {{currentExercise.restSeconds}} 秒</view>
+      <view class="target-row">
+        <view class="target-main">第 {{currentSetNumber}} / {{currentSetTotal}} 组</view>
+        <view class="target-rest">组间休息 {{currentExercise.restSeconds}} 秒</view>
+      </view>
+      <view class="target-sub">{{blockTarget}}</view>
     </view>
+
+    <view class="set-dots" aria-label="组进度">
+      <view
+        wx:for="{{setDots}}"
+        wx:key="index"
+        class="set-dot {{item.done ? 'done' : ''}} {{item.current ? 'current' : ''}}"
+      ></view>
+    </view>
+
+    <!-- 逐组记录 -->
+    <view class="record-card">
+      <view class="record-head">
+        <view class="record-title">本组记录</view>
+        <view class="record-target">{{targetLabel}}</view>
+      </view>
+
+      <view class="record-row" wx:if="{{!isTimeBased}}">
+        <view class="record-label">完成次数</view>
+        <view class="stepper">
+          <view class="stepper-btn" bindtap="adjustReps" data-delta="-1" aria-role="button" aria-label="减少次数">−</view>
+          <view class="stepper-value">{{actualReps}}</view>
+          <view class="stepper-btn" bindtap="adjustReps" data-delta="1" aria-role="button" aria-label="增加次数">+</view>
+        </view>
+      </view>
+
+      <view class="record-row" wx:else>
+        <view class="record-label">完成秒数</view>
+        <view class="stepper">
+          <view class="stepper-btn" bindtap="adjustSeconds" data-delta="-5" aria-role="button" aria-label="减少秒数">−</view>
+          <view class="stepper-value">{{actualSeconds}}</view>
+          <view class="stepper-btn" bindtap="adjustSeconds" data-delta="5" aria-role="button" aria-label="增加秒数">+</view>
+        </view>
+      </view>
+
+      <view class="record-row" wx:if="{{showWeight}}">
+        <view class="record-label">使用重量</view>
+        <view class="stepper">
+          <view class="stepper-btn" bindtap="adjustWeight" data-delta="-2.5" aria-role="button" aria-label="减少重量">−</view>
+          <view class="stepper-value">{{actualWeight}} kg</view>
+          <view class="stepper-btn" bindtap="adjustWeight" data-delta="2.5" aria-role="button" aria-label="增加重量">+</view>
+        </view>
+      </view>
+
+      <view class="record-row feel-row">
+        <view class="record-label">主观感受</view>
+        <view class="feel-options">
+          <view
+            wx:for="{{feelOptions}}"
+            wx:key="value"
+            class="feel-chip {{feel === item.value ? 'active' : ''}}"
+            bindtap="selectFeel"
+            data-value="{{item.value}}"
+            aria-role="button"
+            aria-checked="{{feel === item.value}}"
+          >{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <button class="primary-btn" bindtap="onCompleteSet">完成第 {{currentSetNumber}} 组</button>
 
     <view class="tip-card">
       <view class="tip-title">动作提示</view>
@@ -42,17 +111,14 @@
     </view>
 
     <button class="secondary-btn" bindtap="viewDetail">查看动作要领</button>
-    <button class="primary-btn" bindtap="onCompleteExercise">完成本动作</button>
-    <button class="text-btn" bindtap="onSkipExercise">暂时跳过</button>
+    <button class="text-btn" bindtap="onSkipExercise">跳过本动作</button>
   </view>
 
   <view wx:else class="rest-stage">
     <view class="rest-label">休息</view>
     <view class="rest-time">{{remainingSeconds}}</view>
     <view class="rest-unit">秒</view>
-    <view class="rest-next">
-      下一个：{{nextExercise.nameZh || nextExercise.name}}
-    </view>
+    <view class="rest-next">{{nextLabel}}</view>
     <button class="primary-btn" bindtap="onFinishRest">跳过休息，继续训练</button>
   </view>
 
@@ -65,6 +131,17 @@
   </view>
   <view class="complete-title">训练完成</view>
   <view class="complete-sub">今天的动作已经全部记录下来</view>
+  <view class="complete-streak" wx:if="{{streakSummary}}">{{streakSummary}}</view>
+
+  <view class="reminder-card" wx:if="{{reminderAt}}">
+    <view class="reminder-main">
+      <view class="reminder-title">下次训练提醒</view>
+      <view class="reminder-time">{{reminderLabel}}</view>
+      <view class="reminder-sub">隔天练一次，给身体留出恢复时间</view>
+    </view>
+    <view wx:if="{{reminderEnabled}}" class="reminder-state">已开启</view>
+    <view wx:else class="reminder-btn" bindtap="enableReminder" aria-role="button">{{reminderSaving ? '保存中…' : '开启提醒'}}</view>
+  </view>
 
   <view class="summary-card">
     <view class="summary-item">
@@ -76,10 +153,37 @@
       <view class="summary-value">{{completion.completedExercises}} / {{completion.totalExercises}}</view>
       <view class="summary-label">完成动作</view>
     </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-value">{{completion.completedSets}} / {{completion.totalSets}}</view>
+      <view class="summary-label">完成组数</view>
+    </view>
   </view>
 
   <view class="record-note" wx:if="{{completion.saved}}">训练记录已保存到本机</view>
   <view class="record-note warning" wx:else>训练记录未能保存，请检查存储空间</view>
+
+  <!-- 训练成绩卡：可预览、保存、分享 -->
+  <view class="share-card-block">
+    <image
+      wx:if="{{shareCardPath}}"
+      class="share-card-img"
+      src="{{shareCardPath}}"
+      mode="widthFix"
+      show-menu-by-longpress
+    />
+    <view wx:elif="{{cardError}}" class="share-card-state">
+      <view class="share-card-state-text">成绩卡生成失败</view>
+      <view class="share-card-retry" bindtap="retryShareCard">重新生成</view>
+    </view>
+    <view wx:else class="share-card-state">
+      <view class="share-card-state-text">正在生成成绩卡…</view>
+    </view>
+    <view wx:if="{{shareCardPath}}" class="share-card-actions">
+      <view class="share-card-save" bindtap="saveCard">保存到相册</view>
+      <view class="share-card-hint">长按图片也可以保存或转发</view>
+    </view>
+  </view>
 
   <view class="cooldown-card">
     <view class="cooldown-title">别忘了放松</view>
@@ -87,8 +191,11 @@
   </view>
 
   <button class="primary-btn" bindtap="goBackToPlan">返回计划</button>
-  <button class="secondary-btn" open-type="share">分享今天完成的训练</button>
+  <button class="secondary-btn" open-type="share">分享成绩卡</button>
   <button class="text-btn" bindtap="trainAgain">再练一次</button>
+
+  <!-- 成绩卡绘制画布（离屏） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
 </view>
 
 <view class="empty" wx:else>

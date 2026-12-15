@@ -1,5 +1,7 @@
 const exercises = require('../../utils/exercises.js');
+const collections = require('../../utils/collections.js');
 const favGuide = require('../../utils/favGuide.js');
+const analytics = require('../../utils/analytics.js');
 
 const FAV_KEY = 'ff_favorites';
 function getFavs() {
@@ -13,7 +15,8 @@ Page({
   data: {
     list: [],
     total: 0,
-    hasMore: false
+    hasMore: false,
+    suggestions: []
   },
 
   onShow() {
@@ -21,16 +24,27 @@ Page({
       .map(id => exercises.getListById(id))
       .filter(Boolean);
     this._page = 0;
-    this.setData({ total: this._all.length });
+    this.setData({
+      total: this._all.length,
+      suggestions: this._all.length === 0 ? this.buildSuggestions() : []
+    });
     this.renderPage();
+    analytics.track('favorites_view', { count: this._all.length });
 
-    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-      this.getTabBar().setData({ selected: 2 });
-    }
     if (favGuide.isShareEntry()) {
       const comp = this.selectComponent('#favGuide');
       favGuide.tryGuide(comp, { text: '把 FitFlow 放进「我的小程序」，下拉就能练，不用再搜。' });
     }
+  },
+
+  // 空收藏时给新用户一组可直接点开的徒手动作，避免整页空白。
+  buildSuggestions() {
+    const preset = collections.getPreset('home-10');
+    const filter = preset ? preset.filter : { equipment: 'body weight' };
+    const favorites = getFavs();
+    return exercises.filterList(filter)
+      .filter(item => favorites.indexOf(item.id) === -1)
+      .slice(0, 6);
   },
 
   renderPage() {
@@ -61,8 +75,30 @@ Page({
     wx.navigateTo({ url: `/pages/detail/detail?id=${id}` });
   },
 
+  goSuggest(e) {
+    const id = e.currentTarget.dataset.id;
+    analytics.track('favorites_suggestion_open', { exercise_id: id });
+    wx.navigateTo({ url: '/pages/detail/detail?id=' + id });
+  },
+
+  onSuggestImgError(e) {
+    const id = e.currentTarget.dataset.id;
+    const idx = this.data.suggestions.findIndex(it => it.id === id);
+    if (idx > -1) {
+      const patch = {};
+      patch['suggestions[' + idx + ']._err'] = true;
+      this.setData(patch);
+    }
+  },
+
   goLibrary() {
+    analytics.track('favorites_empty_cta', { target: 'library' });
     wx.switchTab({ url: '/pages/index/index' });
+  },
+
+  goPlans() {
+    analytics.track('favorites_empty_cta', { target: 'plans' });
+    wx.switchTab({ url: '/pages/plans/plans' });
   },
 
   // 转发给好友：个人收藏页无独立内容，落地到动作库首页并引导收藏功能

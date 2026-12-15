@@ -2,6 +2,7 @@ const exercises = require('../../utils/exercises.js');
 const plans = require('../../utils/plans.js');
 const training = require('../../utils/training.js');
 const favGuide = require('../../utils/favGuide.js');
+const analytics = require('../../utils/analytics.js');
 
 Page({
   data: {
@@ -23,6 +24,10 @@ Page({
       });
     }).filter(Boolean);
     wx.setNavigationBarTitle({ title: plan.name });
+    analytics.track('plan_view', {
+      plan_id: plan.id,
+      from_share: favGuide.isShareEntry() ? 1 : 0
+    });
     this.setData({ plan: plan, exercises: list });
   },
 
@@ -44,6 +49,7 @@ Page({
   startTrain() {
     const first = this.data.exercises[0];
     if (!first) return;
+    analytics.track('training_click', { plan_id: this.data.plan.id, from: 'plan_detail' });
     wx.navigateTo({ url: `/pages/training/training?id=${this.data.plan.id}` });
   },
 
@@ -68,13 +74,17 @@ Page({
   // 转发给好友：携带计划 id，打开直达对应计划详情
   onShareAppMessage() {
     const plan = this.data.plan;
+    analytics.track('share_menu', { page: 'plan_detail', plan_id: plan ? plan.id : '' });
     if (!plan || !plan.id) {
       return { title: 'FitFlow 训练计划', path: 'pages/plans/plans' };
     }
-    return {
-      title: `${plan.name} · FitFlow 训练计划`,
+    const first = this.data.exercises[0];
+    const share = {
+      title: `${plan.name} · ${plan.duration}，跟我一起练`,
       path: `pages/plan-detail/plan-detail?id=${plan.id}`
     };
+    if (first && first.image) share.imageUrl = first.image;
+    return share;
   },
 
   // 分享到朋友圈：query 携带计划 id
@@ -83,10 +93,13 @@ Page({
     if (!plan || !plan.id) {
       return { title: 'FitFlow 训练计划', query: '' };
     }
-    return {
-      title: `${plan.name} · 科学训练计划`,
+    const first = this.data.exercises[0];
+    const res = {
+      title: `${plan.name} · ${plan.duration}跟练计划`,
       query: `id=${plan.id}`
     };
+    if (first && first.image) res.imageUrl = first.image;
+    return res;
   },
 
   // 原生菜单「收藏」：定制收藏卡片标题
