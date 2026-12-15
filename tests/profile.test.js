@@ -6,12 +6,14 @@ test('invalid stored preferences fall back to safe defaults', () => {
   assert.deepEqual(profile.parseProfile('{bad json'), {
     goal: 'general',
     equipment: 'bodyweight',
-    level: 'beginner'
+    level: 'beginner',
+    time: 0
   });
-  assert.deepEqual(profile.parseProfile({ goal: 'invalid' }), {
+  assert.deepEqual(profile.parseProfile({ goal: 'invalid', time: 7 }), {
     goal: 'general',
     equipment: 'bodyweight',
-    level: 'beginner'
+    level: 'beginner',
+    time: 0
   });
 });
 
@@ -19,10 +21,12 @@ test('valid preferences are preserved', () => {
   assert.deepEqual(profile.parseProfile({
     goal: 'muscle',
     equipment: 'dumbbell',
-    level: 'intermediate'
+    level: 'intermediate',
+    time: 20
   }), {
     goal: 'muscle',
     equipment: 'dumbbell',
-    level: 'intermediate'
+    level: 'intermediate',
+    time: 20
   });
 });

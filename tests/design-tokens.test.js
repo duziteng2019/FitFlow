@@ -109,7 +109,7 @@ test('page styles use the shared spacing and radius scales', () => {
 });
 
 test('tab pages share the global gutter and bottom navigation clearance', () => {
-  ['pages/index/index.wxss', 'pages/plans/plans.wxss', 'pages/favorites/favorites.wxss', 'pages/profile/profile.wxss']
+  ['pages/index/index.wxss', 'pages/plans/plans.wxss', 'pages/records/records.wxss', 'pages/profile/profile.wxss']
     .forEach(file => {
       const source = fs.readFileSync(path.join(projectRoot, file), 'utf8');
       assert.match(source, /padding:\s*0 var\(--ff-page-gutter\)/);

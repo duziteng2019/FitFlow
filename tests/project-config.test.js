@@ -17,6 +17,15 @@ test('mini program enables required-component lazy injection', () => {
   assert.equal(app.lazyCodeLoading, 'requiredComponents');
 });
 
+test('tab bar prioritizes training records over favorites', () => {
+  const app = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
+  const paths = app.tabBar.list.map(item => item.pagePath);
+
+  assert.equal(paths.length, 4);
+  assert.ok(paths.includes('pages/records/records'));
+  assert.ok(!paths.includes('pages/favorites/favorites'));
+});
+
 test('shipped page code avoids computed object literals requiring Babel runtime', () => {
   const pageFiles = [
     'pages/index/index.js',
