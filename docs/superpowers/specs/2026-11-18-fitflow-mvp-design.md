@@ -32,7 +32,7 @@
 }
 ```
 
-训练记录存储在 `ff_training_records`，最多保留最近 30 条：
+训练记录存储在 `ff_training_records`，最多保留最近 120 条：
 
 ```js
 {
