@@ -1,0 +1,86 @@
+<app-header title="本周训练周报" back />
+<view class="page">
+
+  <block wx:if="{{hasTraining}}">
+    <view class="hero">
+      <view class="hero-kicker">FITFLOW · 本周回顾</view>
+      <view class="hero-title">本周训练周报</view>
+      <view class="hero-sub">{{report.rangeLabel}} · 连续 {{report.streak}} 天</view>
+    </view>
+
+    <view class="summary">
+      <view class="summary-top">
+        <view class="summary-count">{{report.sessions}}<text class="summary-goal">/{{report.goal}}</text></view>
+        <view class="summary-label">本周完成次数</view>
+      </view>
+      <view class="summary-bar">
+        <view class="summary-fill" style="width: {{report.percent}}%;"></view>
+      </view>
+      <view class="summary-days">
+        <view
+          wx:for="{{report.days}}"
+          wx:key="key"
+          class="summary-day {{item.done ? 'done' : ''}} {{item.today ? 'today' : ''}}"
+        >
+          <view class="summary-day-dot"></view>
+          <view class="summary-day-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat">
+        <view class="stat-value">{{durationLabel}}</view>
+        <view class="stat-label">训练时长</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat">
+        <view class="stat-value">{{report.totalSets}}</view>
+        <view class="stat-label">完成组数</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat">
+        <view class="stat-value">{{report.totalExercises}}</view>
+        <view class="stat-label">动作次数</view>
+      </view>
+    </view>
+
+    <!-- 周报卡预览 -->
+    <view class="card-block">
+      <image
+        wx:if="{{shareImagePath}}"
+        class="card-img"
+        src="{{shareImagePath}}"
+        mode="widthFix"
+        show-menu-by-longpress
+      />
+      <view wx:elif="{{cardError}}" class="card-state">
+        <view class="card-state-text">周报卡生成失败</view>
+        <view class="card-retry" bindtap="retryShareImage">重新生成</view>
+      </view>
+      <view wx:else class="card-state">
+        <view class="card-state-text">正在生成周报卡…</view>
+      </view>
+      <view wx:if="{{shareImagePath}}" class="card-actions">
+        <view class="card-save" bindtap="saveCard">保存到相册</view>
+        <view class="card-hint">长按图片也可以保存或转发</view>
+      </view>
+    </view>
+
+    <button class="primary-btn" open-type="share">分享本周周报</button>
+    <button class="secondary-btn" bindtap="goTrain">再练一次</button>
+    <view class="safe-bottom"></view>
+  </block>
+
+  <block wx:else>
+    <view class="empty">
+      <view class="empty-title">本周还没有训练记录</view>
+      <view class="empty-sub">完成一次训练后，就能生成属于你的本周周报。</view>
+      <button class="primary-btn" bindtap="goTrain">去练一次</button>
+    </view>
+    <view class="safe-bottom"></view>
+  </block>
+
+  <!-- 周报卡绘制画布（离屏） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+</view>

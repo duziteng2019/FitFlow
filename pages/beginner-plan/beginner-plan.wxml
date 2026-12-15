@@ -1,0 +1,60 @@
+<app-header title="7 天入门计划" back />
+<view class="page">
+
+  <view class="hero">
+    <view class="hero-kicker">FITFLOW · 新手起步</view>
+    <view class="hero-title">7 天入门计划</view>
+    <view class="hero-desc">每天 10–15 分钟，4 次训练 + 3 天恢复。先把训练习惯建立起来，再谈强度和重量。</view>
+
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <view class="hero-stat-value">7</view>
+        <view class="hero-stat-label">天</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-stat-value">4</view>
+        <view class="hero-stat-label">次训练</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-stat-value">10–15</view>
+        <view class="hero-stat-label">分钟</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="day-list">
+    <view wx:for="{{days}}" wx:key="key" class="day-card {{item.type}}">
+      <view class="day-head">
+        <view class="day-no">D{{item.day}}</view>
+        <view class="day-tag {{item.type}}">{{item.tagLabel}}</view>
+        <view class="day-title">{{item.title}}</view>
+      </view>
+      <view class="day-desc">{{item.desc}}</view>
+
+      <view
+        wx:if="{{item.canStart}}"
+        class="day-plan"
+        bindtap="openDay"
+        data-id="{{item.planId}}"
+        data-day="{{item.day}}"
+        aria-role="button"
+      >
+        <view class="day-plan-main">
+          <view class="day-plan-name">{{item.planName}}</view>
+          <view class="day-plan-meta">{{item.focus}} · {{item.durationLabel}}</view>
+        </view>
+        <view class="day-start" catchtap="startDay" data-id="{{item.planId}}" data-day="{{item.day}}">开始</view>
+      </view>
+      <view wx:else class="day-rest">今天不安排训练，睡好、吃好就是进步。</view>
+    </view>
+  </view>
+
+  <button class="primary-btn" bindtap="startFirst">从第 1 天开始</button>
+  <button class="secondary-btn" open-type="share">分享给朋友</button>
+  <view class="share-hint">分享后，朋友打开就是这份 7 天计划</view>
+
+  <view class="safe-bottom"></view>
+
+  <!-- 品牌分享图画布（离屏） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+</view>

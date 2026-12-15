@@ -1,0 +1,61 @@
+<app-header title="训练记录" />
+<view class="page">
+
+  <view class="hero-head">
+    <view class="hero-title">训练记录</view>
+    <view class="hero-sub">共 {{total}} 次训练 · 最近记录保存在当前设备</view>
+  </view>
+
+  <!-- 本周概览 -->
+  <view class="week-card">
+    <view class="week-head">
+      <view class="week-title">本周 {{weekSessions}}/{{weekGoal}} 次</view>
+      <view class="week-report" bindtap="goWeeklyReport" aria-role="button">查看周报 ›</view>
+    </view>
+    <view class="week-bar">
+      <view class="week-fill" style="width: {{weekPercent}}%;"></view>
+    </view>
+    <view class="week-days">
+      <view
+        wx:for="{{weekDaysList}}"
+        wx:key="key"
+        class="week-day {{item.done ? 'done' : ''}} {{item.today ? 'today' : ''}}"
+      >
+        <view class="week-dot"></view>
+        <view class="week-label">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="week-foot">
+      <text class="week-streak">{{streakLabel}}</text>
+      <text class="week-hint">{{weekHint}}</text>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="list" wx:if="{{records.length > 0}}">
+    <view
+      wx:for="{{records}}"
+      wx:key="id"
+      class="record"
+      bindtap="goPlan"
+      data-id="{{item.planId}}"
+      aria-role="button"
+    >
+      <view class="record-main">
+        <view class="record-name">{{item.planName}}</view>
+        <view class="record-meta">{{item.dateLabel}}<text wx:if="{{item.setsLabel}}"> · {{item.setsLabel}}</text></view>
+      </view>
+      <view class="record-duration">{{item.durationLabel}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-title">还没有训练记录</view>
+    <view class="empty-sub">完成第一套计划后，记录会出现在这里。</view>
+    <button class="empty-action" bindtap="goPlans">选择今日计划</button>
+  </view>
+
+  <view wx:if="{{hasMore}}" class="load-more">上拉加载更多…</view>
+
+  <view class="safe-bottom"></view>
+</view>

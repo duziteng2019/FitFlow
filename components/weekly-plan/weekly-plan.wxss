@@ -1,0 +1,122 @@
+/* =====================================================================
+   FitFlow · 每周 3 练
+   ===================================================================== */
+
+.weekly {
+  padding: var(--ff-sp-5) var(--ff-sp-6);
+  background: var(--ff-surface);
+  border: 2rpx solid var(--ff-color-border);
+  border-radius: var(--ff-r-lg);
+}
+
+.weekly-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--ff-sp-2);
+}
+.weekly-title {
+  font-size: var(--ff-fs-lg);
+  font-weight: 800;
+  color: var(--ff-ink-900);
+}
+.weekly-sub {
+  margin-top: 4rpx;
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-ink-400);
+}
+.weekly-progress {
+  width: 160rpx;
+  height: 8rpx;
+  overflow: hidden;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-line);
+}
+.weekly-progress-fill {
+  height: 100%;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-color-brand);
+  transition: width var(--ff-tr);
+}
+
+.weekly-list {
+  margin-top: var(--ff-sp-2);
+}
+.weekly-item {
+  display: flex;
+  align-items: center;
+  padding: var(--ff-sp-3) 0;
+  border-top: 2rpx solid var(--ff-line);
+}
+.weekly-item:first-child {
+  border-top: none;
+}
+.weekly-item.next .wi-name {
+  color: var(--ff-primary-700);
+}
+
+.wi-index {
+  flex: none;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--ff-color-surface-secondary);
+  color: var(--ff-ink-500);
+  font-size: var(--ff-fs-sm);
+  font-weight: 700;
+}
+.wi-index.done {
+  background: var(--ff-primary-50);
+  color: var(--ff-primary-700);
+}
+.wi-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--ff-sp-3);
+}
+.wi-name {
+  font-size: var(--ff-fs-base);
+  font-weight: 600;
+  color: var(--ff-ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wi-meta {
+  margin-top: 4rpx;
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-ink-400);
+}
+.wi-over {
+  color: var(--ff-color-accent);
+}
+.wi-state {
+  flex: none;
+  margin-left: var(--ff-sp-3);
+  font-size: var(--ff-fs-sm);
+  color: var(--ff-ink-400);
+}
+.wi-state.done {
+  color: var(--ff-primary-700);
+  font-weight: 700;
+}
+.wi-start {
+  flex: none;
+  margin-left: var(--ff-sp-3);
+  padding: 10rpx 24rpx;
+  border-radius: var(--ff-r-full);
+  background: var(--ff-color-brand);
+  color: var(--ff-color-on-brand);
+  font-size: var(--ff-fs-sm);
+  font-weight: 700;
+}
+.wi-start:active {
+  opacity: 0.8;
+}
+.weekly-hint {
+  margin-top: var(--ff-sp-2);
+  font-size: var(--ff-fs-xs);
+  color: var(--ff-ink-400);
+}

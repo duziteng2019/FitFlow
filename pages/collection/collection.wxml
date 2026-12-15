@@ -1,0 +1,65 @@
+<!-- 健身动作专题：搜索落地页（练胸 / 哑铃 / 拉伸…） -->
+<app-header title="{{headerTitle}}" back />
+<view class="page">
+
+  <view class="hero">
+    <view class="hero-kicker">FITFLOW · 专题训练</view>
+    <view class="hero-title">{{title}}</view>
+    <view class="hero-desc">{{desc}}</view>
+    <view class="hero-meta">{{total}} 个动作 · 动态图解 · 分步要领</view>
+  </view>
+
+  <view class="grid" wx:if="{{list.length > 0}}">
+    <view
+      class="card"
+      wx:for="{{list}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="thumb">
+        <image
+          wx:if="{{!item._err}}"
+          class="thumb-img"
+          src="{{item.image}}"
+          mode="aspectFill"
+          lazy-load
+          binderror="onImgError"
+          data-id="{{item.id}}"
+        />
+        <view wx:else class="thumb ph-box">{{item.initial}}</view>
+        <view class="thumb-tag">{{item.bodyPartLabel}}</view>
+      </view>
+      <view class="card-name">{{item.nameZh || item.name}}</view>
+      <view class="card-meta">{{item.equipmentLabel}} · {{item.targetLabel}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-text">这个专题暂时没有动作</view>
+    <view class="empty-sub">换一个专题，或回首页按部位筛选</view>
+  </view>
+
+  <view wx:if="{{hasMore}}" class="load-more">上拉加载更多…</view>
+
+  <view class="section" wx:if="{{related.length > 0}}">
+    <view class="sec-title">相关专题</view>
+    <view class="related">
+      <view
+        class="related-chip"
+        wx:for="{{related}}"
+        wx:key="id"
+        bindtap="goPreset"
+        data-id="{{item.id}}"
+        aria-role="button"
+      >{{item.short}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="sec-title">关于{{headerTitle}}</view>
+    <view class="seo-p">{{seoText}}</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

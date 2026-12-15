@@ -1,0 +1,36 @@
+<view class="weekly">
+  <view class="weekly-head">
+    <view class="weekly-head-main">
+      <view class="weekly-title">本周 3 练</view>
+      <view class="weekly-sub">{{completed}} / {{total}} 已完成</view>
+    </view>
+    <view class="weekly-progress">
+      <view class="weekly-progress-fill" style="width: {{percent}}%;"></view>
+    </view>
+  </view>
+
+  <view class="weekly-list">
+    <view
+      wx:for="{{sessions}}"
+      wx:key="key"
+      class="weekly-item {{item.status}}"
+      bindtap="onOpen"
+      data-id="{{item.planId}}"
+      aria-role="button"
+    >
+      <view class="wi-index {{item.status === 'done' ? 'done' : ''}}">
+        <text wx:if="{{item.status === 'done'}}">✓</text>
+        <text wx:else>{{item.index}}</text>
+      </view>
+      <view class="wi-main">
+        <view class="wi-name">{{item.planName}}</view>
+        <view class="wi-meta">{{item.focus}} · {{item.durationLabel}}<text wx:if="{{!item.withinTime}}" class="wi-over"> · 略超时</text></view>
+      </view>
+      <view wx:if="{{item.status === 'done'}}" class="wi-state done">已完成</view>
+      <view wx:elif="{{item.status === 'next'}}" class="wi-start" catchtap="onStart" data-id="{{item.planId}}">开始</view>
+      <view wx:else class="wi-state">待完成</view>
+    </view>
+  </view>
+
+  <view class="weekly-hint" wx:if="{{completed < total}}">建议隔天完成，训练之间留出恢复时间</view>
+</view>
